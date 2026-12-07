@@ -96,7 +96,7 @@
   },
   {
     "id": "baileys",
-    "name": "Bailey's",
+    "name": "Baileys",
     "type": "liqueur"
   },
   {
@@ -301,7 +301,7 @@
   },
   {
     "id": "peychauds_bitters",
-    "name": "Peychauds Bitters",
+    "name": "Peychaud's Bitters",
     "type": "bitters"
   },
   {
@@ -321,7 +321,7 @@
   },
   {
     "id": "cachaca",
-    "name": "Cachaca",
+    "name": "Cachaça",
     "type": "spirit"
   },
   {
@@ -376,7 +376,7 @@
   },
   {
     "id": "blue_curacao",
-    "name": "Blue Curacao",
+    "name": "Blue Curaçao",
     "type": "liqueur"
   },
   {

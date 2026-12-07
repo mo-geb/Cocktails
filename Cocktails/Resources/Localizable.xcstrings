@@ -619,40 +619,40 @@
         "ar" : {
           "variations" : {
             "plural" : {
-              "few" : {
+              "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل مستوردة."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld كوكتيل مستوردة."
+                  "value" : "لم يتم استيراد أي كوكتيل."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل مستوردة."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld كوكتيل مستوردة."
+                  "value" : "تم استيراد كوكتيل واحد."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل مستوردة."
+                  "value" : "تم استيراد كوكتيلين."
                 }
               },
-              "zero" : {
+              "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل مستوردة."
+                  "value" : "تم استيراد %lld كوكتيلات."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم استيراد %lld كوكتيلًا."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تم استيراد %lld كوكتيل."
                 }
               }
             }
@@ -820,7 +820,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld개의 칵테일이 가져왔습니다."
+                  "value" : "칵테일 %lld개를 가져왔습니다."
                 }
               }
             }
@@ -847,28 +847,28 @@
         "pl" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Zaimportowano %lld koktajl."
+                }
+              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktajli zaimportowanych."
+                  "value" : "Zaimportowano %lld koktajle."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktajli zaimportowanych."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld koktajl zaimportowany."
+                  "value" : "Zaimportowano %lld koktajli."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktajli zaimportowanych."
+                  "value" : "Zaimportowano %lld koktajla."
                 }
               }
             }
@@ -901,22 +901,22 @@
         "ro" : {
           "variations" : {
             "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld cocktailuri importate."
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld cocktail importat."
                 }
               },
-              "other" : {
+              "few" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld cocktailuri importate."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de cocktailuri importate."
                 }
               }
             }
@@ -925,28 +925,28 @@
         "sk" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Importoval sa %lld koktail."
+                }
+              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktailov importovaných."
+                  "value" : "Importovali sa %lld koktaily."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktailov importovaných."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld koktail importovaný."
+                  "value" : "Importovalo sa %lld koktailu."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktailov importovaných."
+                  "value" : "Importovalo sa %lld koktailov."
                 }
               }
             }
@@ -991,28 +991,28 @@
         "uk" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Імпортовано %lld коктейль."
+                }
+              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld коктейлів імпортовано."
+                  "value" : "Імпортовано %lld коктейлі."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld коктейлів імпортовано."
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld коктейль імпортовано."
+                  "value" : "Імпортовано %lld коктейлів."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld коктейлів імпортовано."
+                  "value" : "Імпортовано %lld коктейлю."
                 }
               }
             }
@@ -1024,7 +1024,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld 个鸡尾酒已导入。"
+                  "value" : "已导入 %lld 杯鸡尾酒。"
                 }
               }
             }
@@ -1036,7 +1036,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld 雞尾酒已匯入。"
+                  "value" : "已匯入 %lld 杯雞尾酒。"
                 }
               }
             }
@@ -1049,40 +1049,40 @@
         "ar" : {
           "variations" : {
             "plural" : {
-              "few" : {
+              "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل جاهزة للتحضير"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld كوكتيل جاهزة للتحضير"
+                  "value" : "لا يوجد كوكتيل جاهز للتحضير"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل جاهزة للتحضير"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld كوكتيل جاهزة للتحضير"
+                  "value" : "كوكتيل واحد جاهز للتحضير"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل جاهزة للتحضير"
+                  "value" : "كوكتيلان جاهزان للتحضير"
                 }
               },
-              "zero" : {
+              "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld كوكتيل جاهزة للتحضير"
+                  "value" : "%lld كوكتيلات جاهزة للتحضير"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld كوكتيلًا جاهزًا للتحضير"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld كوكتيل جاهز للتحضير"
                 }
               }
             }
@@ -1277,10 +1277,16 @@
         "pl" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld koktajl gotowy do zrobienia"
+                }
+              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktajli gotowych do zrobienia"
+                  "value" : "%lld koktajle gotowe do zrobienia"
                 }
               },
               "many" : {
@@ -1289,16 +1295,10 @@
                   "value" : "%lld koktajli gotowych do zrobienia"
                 }
               },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld koktajl gotowy do zrobienia"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktajli gotowych do zrobienia"
+                  "value" : "%lld koktajla gotowego do zrobienia"
                 }
               }
             }
@@ -1331,22 +1331,22 @@
         "ro" : {
           "variations" : {
             "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld cocktailuri gata de preparat"
-                }
-              },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld cocktail gata de preparat"
                 }
               },
-              "other" : {
+              "few" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld cocktailuri gata de preparat"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de cocktailuri gata de preparat"
                 }
               }
             }
@@ -1355,28 +1355,28 @@
         "sk" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Môžeš pripraviť %lld koktail"
+                }
+              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktailov pripravených na prípravu"
+                  "value" : "Môžeš pripraviť %lld koktaily"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktailov pripravených na prípravu"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld koktail pripravený na prípravu"
+                  "value" : "Môžeš pripraviť %lld koktailu"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld koktailov pripravených na prípravu"
+                  "value" : "Môžeš pripraviť %lld koktailov"
                 }
               }
             }
@@ -1421,28 +1421,28 @@
         "uk" : {
           "variations" : {
             "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Можна приготувати %lld коктейль"
+                }
+              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld коктейлів готові до приготування"
+                  "value" : "Можна приготувати %lld коктейлі"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld коктейлів готові до приготування"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld коктейль готовий до приготування"
+                  "value" : "Можна приготувати %lld коктейлів"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld коктейлів готові до приготування"
+                  "value" : "Можна приготувати %lld коктейлю"
                 }
               }
             }
@@ -1454,7 +1454,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld 个鸡尾酒可以制作"
+                  "value" : "可以制作 %lld 杯鸡尾酒"
                 }
               }
             }
@@ -1466,128 +1466,10 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld 雞尾酒可製作"
+                  "value" : "可以製作 %lld 杯雞尾酒"
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "%lld cocktails reimported. %lld ingredients added, %lld updated." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld كوكتيل معاد استيرادها. %lld مكونات مضافة، %lld محدثة."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cocktails genimporteret. %lld ingredienser tilføjet, %lld opdateret."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld Cocktails neu importiert. %2$lld Zutaten hinzugefügt, %3$lld aktualisiert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cócteles reimportados. %lld ingredientes añadidos, %lld actualizados."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cocktails réimportés. %lld ingrédients ajoutés, %lld mis à jour."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld koktél újraimportálva. %lld hozzávaló hozzáadva, %lld frissítve."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cocktail riimportati. %lld ingredienti aggiunti, %lld aggiornati."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld個のカクテルを再インポートしました。%lld個の材料を追加、%lld個を更新しました。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld개의 칵테일이 다시 가져왔습니다. %lld개의 재료가 추가되고, %lld개가 업데이트되었습니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cocktails opnieuw geïmporteerd. %lld ingrediënten toegevoegd, %lld bijgewerkt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld koktajli ponownie zaimportowanych. %lld składników dodano, %lld zaktualizowano."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld coquetéis reimportados. %lld ingredientes adicionados, %lld atualizados."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cocktailuri reimportate. %lld ingrediente adăugate, %lld actualizate."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld koktailov znovu importovaných. %lld prísad pridaných, %lld aktualizovaných."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cocktails återimporterade. %lld ingredienser tillagda, %lld uppdaterade."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld kokteyl yeniden içe aktarıldı. %lld malzeme eklendi, %lld güncellendi."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld коктейлів повторно імпортовано. %lld інгредієнтів додано, %lld оновлено."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 个鸡尾酒重新导入。%lld 个原料已添加，%lld 个已更新。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 雞尾酒已重新匯入。%lld 材料已新增，%lld 已更新。"
           }
         }
       }
@@ -1730,7 +1612,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge alle verfügbaren Zutaten hinzu"
+            "value" : "Alle verfügbaren Zutaten hinzufügen"
           }
         },
         "es" : {
@@ -3621,7 +3503,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mixen"
+            "value" : "Im Blender"
           }
         },
         "es" : {
@@ -5993,7 +5875,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Würfel"
+            "value" : "Eiswürfel"
           }
         },
         "es" : {
@@ -9006,7 +8888,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finde heraus, welche Cocktails du mit deinen gelagerten Zutaten machen kannst."
+            "value" : "Finde heraus, welche Cocktails du mit deinen vorrätigen Zutaten mixen kannst."
           }
         },
         "es" : {
@@ -11140,7 +11022,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importiere %@"
+            "value" : "%@ importieren"
           }
         },
         "es" : {
@@ -12114,13 +11996,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択をインポート (%l個)"
+            "value" : "選択をインポート (%lld個)"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택한 항목 가져오기 (%l개)"
+            "value" : "선택한 항목 가져오기 (%lld개)"
           }
         },
         "nl" : {
@@ -13184,121 +13066,121 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bailey's"
+            "value" : "Baileys"
           }
         }
       }
@@ -13946,43 +13828,43 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blå Curacao"
+            "value" : "Blå Curaçao"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "ja" : {
@@ -14000,43 +13882,43 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blå Curacao"
+            "value" : "Blå Curaçao"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blue Curacao"
+            "value" : "Blue Curaçao"
           }
         },
         "uk" : {
@@ -14324,19 +14206,19 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "es" : {
@@ -14348,19 +14230,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "ja" : {
@@ -14378,13 +14260,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "pt-BR" : {
@@ -14396,25 +14278,25 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cachaca"
+            "value" : "Cachaça"
           }
         },
         "uk" : {
@@ -22514,31 +22396,31 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychaud's Bitter"
+            "value" : "Peychaud's Bitters"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "hu" : {
@@ -22550,7 +22432,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "ja" : {
@@ -22568,7 +22450,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "pl" : {
@@ -22580,13 +22462,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "sk" : {
@@ -22598,7 +22480,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds bitter"
+            "value" : "Peychaud's bitter"
           }
         },
         "tr" : {
@@ -22610,19 +22492,19 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds Bitters"
+            "value" : "Peychaud's Bitters"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds苦酒"
+            "value" : "Peychaud's苦酒"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peychauds苦精"
+            "value" : "Peychaud's苦精"
           }
         }
       }
@@ -29876,7 +29758,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht gelagert"
+            "value" : "Nicht vorrätig"
           }
         },
         "es" : {
@@ -32951,7 +32833,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche"
+            "value" : "Suchen"
           }
         },
         "es" : {
@@ -33187,7 +33069,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sieh, was du machen kannst"
+            "value" : "Sieh, was du mixen kannst"
           }
         },
         "es" : {
@@ -33423,7 +33305,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle Cocktails"
+            "value" : "Cocktails auswählen"
           }
         },
         "es" : {
@@ -35080,7 +34962,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lagere Zutaten in deinem Inventar, um Cocktails zu sehen, die du mixen kannst."
+            "value" : "Markiere Zutaten als vorrätig, um zu sehen, welche Cocktails du mixen kannst."
           }
         },
         "es" : {
@@ -35316,7 +35198,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gelagert"
+            "value" : "Vorrätig"
           }
         },
         "es" : {
@@ -35906,7 +35788,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedingungen"
+            "value" : "Nutzungsbedingungen"
           }
         },
         "es" : {
@@ -37000,13 +36882,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%l種類以上のカクテルをアンロック"
+            "value" : "%lld種類以上のカクテルをアンロック"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%l개 이상의 칵테일을 잠금 해제"
+            "value" : "%lld개 이상의 칵테일을 잠금 해제"
           }
         },
         "nl" : {
@@ -37048,7 +36930,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%l'den fazla kokteylin kilidini aç"
+            "value" : "%lld'den fazla kokteylin kilidini aç"
           }
         },
         "uk" : {
@@ -37060,7 +36942,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "解锁超过%l种鸡尾酒"
+            "value" : "解锁超过%lld种鸡尾酒"
           }
         },
         "zh-Hant" : {
@@ -37089,7 +36971,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Freischalten · %@"
+            "value" : "Unbegrenzt freischalten · %@"
           }
         },
         "es" : {
@@ -37797,7 +37679,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Was kann ich machen?"
+            "value" : "Was kann ich mixen?"
           }
         },
         "es" : {
@@ -38034,7 +37916,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst %@ machen."
+            "value" : "Du kannst %@ mixen."
           }
         },
         "es" : {
@@ -38140,7 +38022,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمكنك صنع %1$l كوكتيل، بما في ذلك %2$@."
+            "value" : "يمكنك صنع %1$lld كوكتيل، بما في ذلك %2$@."
           }
         },
         "da" : {
@@ -38152,7 +38034,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst %1$lld Cocktails machen, einschließlich %2$@."
+            "value" : "Du kannst %1$lld Cocktails mixen, darunter %2$@."
           }
         },
         "en" : {
@@ -38188,13 +38070,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$l個のカクテルを作れます。%2$@を含む。"
+            "value" : "%1$lld個のカクテルを作れます。%2$@を含む。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$l개의 칵테일을 만들 수 있으며, 그 중에는 %2$@도 포함됩니다."
+            "value" : "%1$lld개의 칵테일을 만들 수 있으며, 그 중에는 %2$@도 포함됩니다."
           }
         },
         "nl" : {
@@ -38248,13 +38130,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以做%1$l种鸡尾酒，包括%2$@。"
+            "value" : "你可以做%1$lld种鸡尾酒，包括%2$@。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以製作%1$l杯雞尾酒，包括%2$@。"
+            "value" : "你可以製作%1$lld杯雞尾酒，包括%2$@。"
           }
         }
       }
@@ -38276,7 +38158,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du kannst noch keine Cocktails machen. Lagere zuerst einige Zutaten."
+            "value" : "Du kannst noch keine Cocktails mixen. Markiere zuerst einige Zutaten als vorrätig."
           }
         },
         "es" : {
@@ -38491,6 +38373,636 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的酒吧，無限制。一次購買即可儲存任意多的雞尾酒。"
+          }
+        }
+      }
+    },
+    "%lld cocktails reimported. Ingredients: %lld added, %lld updated." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingredients: %2$lld added, %3$lld updated."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail reimported."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktails reimported."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ المكونات: أُضيف %2$lld، وحُدّث %3$lld."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "لم يُعد استيراد أي كوكتيل."
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "أُعيد استيراد كوكتيل واحد."
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "أُعيد استيراد كوكتيلين."
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "أُعيد استيراد %arg كوكتيلات."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "أُعيد استيراد %arg كوكتيلًا."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "أُعيد استيراد %arg كوكتيل."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingredienser: %2$lld tilføjet, %3$lld opdateret."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail genimporteret."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktails genimporteret."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Zutaten: %2$lld hinzugefügt, %3$lld aktualisiert."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Cocktail neu importiert."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Cocktails neu importiert."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingredientes: %2$lld añadidos, %3$lld actualizados."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cóctel reimportado."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cócteles reimportados."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cócteles reimportados."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingrédients : %2$lld ajoutés, %3$lld mis à jour."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail réimporté."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktails réimportés."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktails réimportés."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Hozzávalók: %2$lld hozzáadva, %3$lld frissítve."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg koktél újraimportálva."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg koktél újraimportálva."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingredienti: %2$lld aggiunti, %3$lld aggiornati."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail reimportato."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail reimportati."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail reimportati."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@材料：%2$lld件追加、%3$lld件更新。"
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg個のカクテルを再インポートしました。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ 재료: %2$lld개 추가, %3$lld개 업데이트됨."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "칵테일 %arg개를 다시 가져왔습니다."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingrediënten: %2$lld toegevoegd, %3$lld bijgewerkt."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail opnieuw geïmporteerd."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktails opnieuw geïmporteerd."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Składniki: dodano %2$lld, zaktualizowano %3$lld."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ponownie zaimportowano %arg koktajl."
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ponownie zaimportowano %arg koktajle."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ponownie zaimportowano %arg koktajli."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Ponownie zaimportowano %arg koktajla."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingredientes: %2$lld adicionados, %3$lld atualizados."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg coquetel reimportado."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg coquetéis reimportados."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg coquetéis reimportados."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingrediente: %2$lld adăugate, %3$lld actualizate."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail reimportat."
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktailuri reimportate."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg de cocktailuri reimportate."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Prísady: pridané %2$lld, aktualizované %3$lld."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Znovu sa importoval %arg koktail."
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Znovu sa importovali %arg koktaily."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Znovu sa importovalo %arg koktailu."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Znovu sa importovalo %arg koktailov."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Ingredienser: %2$lld tillagda, %3$lld uppdaterade."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktail återimporterad."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg cocktails återimporterade."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Malzemeler: %2$lld eklendi, %3$lld güncellendi."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg kokteyl yeniden içe aktarıldı."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg kokteyl yeniden içe aktarıldı."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@ Інгредієнти: додано %2$lld, оновлено %3$lld."
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Повторно імпортовано %arg коктейль."
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Повторно імпортовано %arg коктейлі."
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Повторно імпортовано %arg коктейлів."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Повторно імпортовано %arg коктейлю."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@原料：已添加 %2$lld 种，已更新 %3$lld 种。"
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "已重新导入 %arg 杯鸡尾酒。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cocktails@材料：已新增 %2$lld 項，已更新 %3$lld 項。"
+          },
+          "substitutions" : {
+            "cocktails" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "已重新匯入 %arg 杯雞尾酒。"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

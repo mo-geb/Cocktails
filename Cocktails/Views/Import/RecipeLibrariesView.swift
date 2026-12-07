@@ -52,7 +52,7 @@ struct RecipeLibrariesView: View {
                 Alert(title: Text("Import Failed"), message: Text(e), dismissButton: .default(Text("OK")))
             case .cocktailsSuccess(let r):
                 Alert(title: Text("Reimport Complete"),
-                      message: Text("\(r.cocktailsInserted) cocktails reimported. \(r.ingredientsInserted) ingredients added, \(r.ingredientsSkipped) updated."),
+                      message: Text("\(r.cocktailsInserted) cocktails reimported. Ingredients: \(r.ingredientsInserted) added, \(r.ingredientsSkipped) updated."),
                       dismissButton: .default(Text("OK")))
             case .cocktailsFailure(let e):
                 Alert(title: Text("Reimport Failed"), message: Text(e), dismissButton: .default(Text("OK")))
