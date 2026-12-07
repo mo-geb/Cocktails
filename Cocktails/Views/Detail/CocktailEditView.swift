@@ -318,7 +318,7 @@ struct CocktailEditView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(isEmpty ? "Select ingredient…" : ingredient.ingredient.localizedName)
+                    (isEmpty ? Text("Select ingredient…") : Text(ingredient.ingredient.localizedName))
                         .fontWeight(.medium)
                         .foregroundStyle(isEmpty ? Color.accentColor : Color.primary)
 

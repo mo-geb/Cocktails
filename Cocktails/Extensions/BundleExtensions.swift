@@ -8,8 +8,4 @@ extension Bundle {
     var buildNumber: String {
         infoDictionary?["CFBundleVersion"] as? String ?? "N/A"
     }
-
-    var fullVersionString: String {
-        "v\(appVersion) (Build \(buildNumber))"
-    }
 }

@@ -87,7 +87,7 @@ struct CocktailDetailView: View {
     @ViewBuilder
     private var titleSection: some View {
         VStack(spacing: 8) {
-            Text(cocktail.name.isEmpty ? "Unnamed Cocktail" : cocktail.name)
+            (cocktail.name.isEmpty ? Text("Unnamed Cocktail") : Text(cocktail.name))
                 .font(.largeTitle.bold())
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)

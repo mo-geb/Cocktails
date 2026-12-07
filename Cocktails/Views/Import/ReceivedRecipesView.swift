@@ -49,9 +49,9 @@ struct ReceivedRecipesView: View {
         .importResultAlerts(result: $importResult, error: $importError)
     }
 
-    private var navigationTitle: String {
-        guard let package else { return "Import Recipe" }
-        return package.cocktails.count == 1 ? package.cocktails[0].name : "Import \(package.cocktails.count) Recipes"
+    private var navigationTitle: Text {
+        guard let package else { return Text("Import Recipe") }
+        return package.cocktails.count == 1 ? Text(package.cocktails[0].name) : Text("Import \(package.cocktails.count) Recipes")
     }
 
     private func importButtonLabel(_ package: SharedCocktailPackage) -> String {

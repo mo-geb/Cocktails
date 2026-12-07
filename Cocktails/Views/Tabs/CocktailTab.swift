@@ -29,7 +29,7 @@ struct CocktailTab: View {
         }
     }
 
-    private var selectionTitle: String {
+    private var selectionTitle: LocalizedStringKey {
         selection.isEmpty ? "Select Cocktails" : "\(selection.count) Selected"
     }
 

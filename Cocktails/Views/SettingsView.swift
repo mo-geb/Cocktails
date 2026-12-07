@@ -122,7 +122,7 @@ struct SettingsView: View {
         } header: {
             Text("More")
         } footer: {
-            Text(Bundle.main.fullVersionString)
+            Text("v\(Bundle.main.appVersion) (Build \(Bundle.main.buildNumber))", comment: "Settings footer: app version and build number")
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.top, 8)
         }

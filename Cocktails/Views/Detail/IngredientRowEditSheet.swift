@@ -59,7 +59,7 @@ struct IngredientRowEditSheet: View {
                     .scaledFrame(64, relativeTo: .title3)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(isEmpty ? "Select ingredient" : draft.ingredient.localizedName)
+                    (isEmpty ? Text("Select ingredient") : Text(draft.ingredient.localizedName))
                         .font(.title3.bold())
                         .foregroundStyle(isEmpty ? Color.accentColor : Color.primary)
 
