@@ -14,7 +14,6 @@ struct CocktailDetailView: View {
     init(cocktail: Cocktail, onDone: (() -> Void)? = nil) {
         self.cocktail = cocktail
         self.onDone = onDone
-        self._backgroundColor = State(initialValue: cocktail.artworkTint)
     }
 
     var body: some View {
@@ -29,6 +28,11 @@ struct CocktailDetailView: View {
         }
         .animation(.easeInOut(duration: 0.2), value: isEditing)
         .background { CocktailGradientBackground(backgroundColor: backgroundColor) }
+        // Computed here rather than in `init`, which runs on every parent update
+        // and would sample the artwork each time only for @State to discard it.
+        .onAppear {
+            if backgroundColor == nil { backgroundColor = cocktail.artworkTint }
+        }
         // On the container rather than `detailView`, which is recreated each time
         // editing ends — that would count one visit as several views.
         .task {
