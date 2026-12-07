@@ -19,11 +19,11 @@ struct LibraryCocktailsView: View {
         Set(existingCocktails.filter { $0.source == source }.map { $0.name })
     }
 
-    private var importable: [CocktailDTO] {
-        cocktails.filter { !alreadyImported.contains($0.name) }
-    }
-
     var body: some View {
+        // Built once per update rather than once per cell.
+        let alreadyImported = alreadyImported
+        let importable = cocktails.filter { !alreadyImported.contains($0.name) }
+
         ScrollView {
             libraryHeader
 

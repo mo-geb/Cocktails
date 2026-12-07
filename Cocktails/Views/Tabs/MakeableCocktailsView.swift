@@ -24,6 +24,10 @@ struct MakeableCocktailsView: View {
     }
 
     var body: some View {
+        // Each list walks every cocktail's ingredients, so build them once per update.
+        let makeableCocktails = makeableCocktails
+        let almostMakeableCocktails = almostMakeableCocktails
+
         NavigationStack {
             Group {
                 if makeableCocktails.isEmpty && almostMakeableCocktails.isEmpty {
