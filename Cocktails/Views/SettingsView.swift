@@ -237,6 +237,7 @@ struct SettingsView: View {
     }
 }
 
+#if DEBUG
 #Preview("Unlimited", traits: .sampleData) {
     SettingsView()
         .environment(StoreManager(isUnlimited: true))
@@ -246,3 +247,4 @@ struct SettingsView: View {
     SettingsView()
         .environment(StoreManager(isUnlimited: false))
 }
+#endif
