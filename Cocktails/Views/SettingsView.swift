@@ -10,6 +10,7 @@ struct SettingsView: View {
 
     @State private var showClearConfirmation = false
     @State private var showPaywall = false
+    @State private var linkButtonWidth: CGFloat = 100
 
     var body: some View {
         NavigationStack {
@@ -25,10 +26,10 @@ struct SettingsView: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
                 }
 
-                SettingsUpgradeSection(showPaywall: $showPaywall)
+                upgradeSection
                 importSection
                 dataSection
-                SettingsLinksSection()
+                aboutSection
             }
             .listStyle(.insetGrouped)
             .fullScreenCover(isPresented: $showPaywall) { PaywallView() }
@@ -44,96 +45,12 @@ struct SettingsView: View {
 
     // MARK: - Sections
 
-    private var importSection: some View {
-        Section("Libraries") {
-            NavigationLink(destination: RecipeLibrariesView()) {
-                SettingsLabel(icon: "square.and.arrow.down.fill", color: .mint,
-                              title: "Import Library",
-                              subtitle: "Browse and add cocktail collections")
-            }
-        }
-    }
-
-    private var dataSection: some View {
-        Section {
-            Button { showClearConfirmation = true } label: {
-                SettingsLabel(icon: "trash.fill", color: .red,
-                              title: "Clear Data",
-                              subtitle: "Remove cocktails or ingredients")
-            }
-            .confirmationDialog("Clear Data", isPresented: $showClearConfirmation, titleVisibility: .visible) {
-                Button("Clear Unused Ingredients", role: .destructive) { clearUnusedIngredients() }
-                Button("Delete Imported Cocktails", role: .destructive) { deleteImportedCocktails() }
-                Button("Delete Everything", role: .destructive) { deleteEverything() }
-            } message: {
-                Text("Choose what to delete. This cannot be undone.")
-            }
-        } header: {
-            Text("Data")
-        }
-    }
-
-    // MARK: - Row helpers
-
-    private func statCard(icon: String, color: Color, value: Int, title: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Image(systemName: icon)
-                    .foregroundStyle(color)
-                Spacer()
-            }
-
-            VStack(alignment: .leading, spacing: 0) {
-                Text("\(value)")
-                    .font(.title.bold())
-                    .monospacedDigit()
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .padding()
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .cardBackground(cornerRadius: 18)
-        .accessibilityElement(children: .combine)
-    }
-
-    // MARK: - Data actions
-
-    private func clearUnusedIngredients() {
-        for ingredient in ingredients where ingredient.usages?.isEmpty ?? true {
-            modelContext.delete(ingredient)
-        }
-        try? modelContext.save()
-    }
-
-    private func deleteImportedCocktails() {
-        for cocktail in cocktails where cocktail.source != .custom {
-            modelContext.delete(cocktail)
-        }
-        try? modelContext.save()
-    }
-
-    private func deleteEverything() {
-        cocktails.forEach { modelContext.delete($0) }
-        ingredients.forEach { modelContext.delete($0) }
-        try? modelContext.save()
-    }
-}
-
-// MARK: - Sections
-
-/// Reads the store, so it's its own view: a restore in progress updates only
-/// this section rather than the whole Settings list.
-private struct SettingsUpgradeSection: View {
-    @Environment(StoreManager.self) private var store
-    @Binding var showPaywall: Bool
-
-    var body: some View {
+    @ViewBuilder
+    private var upgradeSection: some View {
         Section("Unlimited") {
             if store.isUnlimited {
                 HStack {
-                    SettingsLabel(icon: "infinity", color: .green,
+                    settingsLabel(icon: "infinity", color: .green,
                                   title: "Unlimited Cocktails",
                                   subtitle: "Thanks for your support")
                     Spacer()
@@ -141,7 +58,7 @@ private struct SettingsUpgradeSection: View {
                 }
             } else {
                 Button { showPaywall = true } label: {
-                    SettingsLabel(icon: "infinity", color: .purple,
+                    settingsLabel(icon: "infinity", color: .purple,
                                   title: "Unlimited Cocktails",
                                   subtitle: "Unlock more than \(StoreManager.freeCocktailLimit) cocktails")
                 }
@@ -150,7 +67,7 @@ private struct SettingsUpgradeSection: View {
                     Task { await store.restore() }
                 } label: {
                     HStack {
-                        SettingsLabel(icon: "arrow.clockwise", color: .gray,
+                        settingsLabel(icon: "arrow.clockwise", color: .gray,
                                       title: "Restore Purchases",
                                       subtitle: "Already bought? Restore here")
                         if store.restoreInFlight {
@@ -163,14 +80,18 @@ private struct SettingsUpgradeSection: View {
             }
         }
     }
-}
 
-/// The link tiles. The bottom row's tiles match the top row's width, which is
-/// measured here so resizing the window only updates this section.
-private struct SettingsLinksSection: View {
-    @State private var linkButtonWidth: CGFloat = 100
+    private var importSection: some View {
+        Section("Libraries") {
+            NavigationLink(destination: RecipeLibrariesView()) {
+                settingsLabel(icon: "square.and.arrow.down.fill", color: .mint,
+                              title: "Import Library",
+                              subtitle: "Browse and add cocktail collections")
+            }
+        }
+    }
 
-    var body: some View {
+    private var aboutSection: some View {
         Section {
             VStack(spacing: 12) {
                 HStack(spacing: 12) {
@@ -218,24 +139,34 @@ private struct SettingsLinksSection: View {
         }
     }
 
-    private enum Links {
-        static let website    = URL(string: "https://mo-geb.com/apps/cocktails")!
-        static let terms      = URL(string: "https://mo-geb.com/apps/cocktails/terms")!
-        static let privacy    = URL(string: "https://mo-geb.com/apps/cocktails/privacy")!
-        static let guide      = URL(string: "https://mo-geb.com/apps/cocktails/guide")!
-        static let support    = URL(string: "mailto:support@mo-geb.com")!
+    private var dataSection: some View {
+        Section {
+            Button { showClearConfirmation = true } label: {
+                settingsLabel(icon: "trash.fill", color: .red,
+                              title: "Clear Data",
+                              subtitle: "Remove cocktails or ingredients")
+            }
+            .confirmationDialog("Clear Data", isPresented: $showClearConfirmation, titleVisibility: .visible) {
+                Button("Clear Unused Ingredients", role: .destructive) { clearUnusedIngredients() }
+                Button("Delete Imported Cocktails", role: .destructive) { deleteImportedCocktails() }
+                Button("Delete Everything", role: .destructive) { deleteEverything() }
+            } message: {
+                Text("Choose what to delete. This cannot be undone.")
+            }
+        } header: {
+            Text("Data")
+        }
     }
-}
 
-private struct SettingsLabel: View {
-    let icon: String
-    let color: Color
-    let title: LocalizedStringKey
-    let subtitle: LocalizedStringKey
+    // MARK: - Row helpers
 
-    var body: some View {
+    private func iconTile(_ icon: String, _ color: Color) -> some View {
+        IconTile(systemImage: icon, color: color, size: 30, textStyle: .subheadline, weight: .semibold)
+    }
+
+    private func settingsLabel(icon: String, color: Color, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         HStack(spacing: 12) {
-            IconTile(systemImage: icon, color: color, size: 30, textStyle: .subheadline, weight: .semibold)
+            iconTile(icon, color)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                     .foregroundStyle(Color.primary)
@@ -244,6 +175,61 @@ private struct SettingsLabel: View {
                     .foregroundStyle(Color.secondary)
             }
         }
+    }
+
+    private func statCard(icon: String, color: Color, value: Int, title: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Image(systemName: icon)
+                    .foregroundStyle(color)
+                Spacer()
+            }
+
+            VStack(alignment: .leading, spacing: 0) {
+                Text("\(value)")
+                    .font(.title.bold())
+                    .monospacedDigit()
+                Text(title)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .cardBackground(cornerRadius: 18)
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Data actions
+
+    private func clearUnusedIngredients() {
+        for ingredient in ingredients where ingredient.usages?.isEmpty ?? true {
+            modelContext.delete(ingredient)
+        }
+        try? modelContext.save()
+    }
+
+    private func deleteImportedCocktails() {
+        for cocktail in cocktails where cocktail.source != .custom {
+            modelContext.delete(cocktail)
+        }
+        try? modelContext.save()
+    }
+
+    private func deleteEverything() {
+        cocktails.forEach { modelContext.delete($0) }
+        ingredients.forEach { modelContext.delete($0) }
+        try? modelContext.save()
+    }
+
+    // MARK: - URLs
+
+    private enum Links {
+        static let website    = URL(string: "https://mo-geb.com/apps/cocktails")!
+        static let terms      = URL(string: "https://mo-geb.com/apps/cocktails/terms")!
+        static let privacy    = URL(string: "https://mo-geb.com/apps/cocktails/privacy")!
+        static let guide      = URL(string: "https://mo-geb.com/apps/cocktails/guide")!
+        static let support    = URL(string: "mailto:support@mo-geb.com")!
     }
 }
 

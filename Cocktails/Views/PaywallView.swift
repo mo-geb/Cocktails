@@ -16,7 +16,7 @@ struct PaywallView: View {
                     VStack(spacing: 24) {
                         heroSection
                         featuresSection
-                        PaywallActions()
+                        actionSection
                     }
                     .padding(.horizontal, 24)
                     .padding(.vertical, 32)
@@ -86,14 +86,8 @@ struct PaywallView: View {
         .padding(.vertical, 24)
         .cardBackground()
     }
-}
 
-/// The purchase and restore buttons. Its own view because it reads
-/// `restoreInFlight`, so a restore updates only these buttons.
-private struct PaywallActions: View {
-    @Environment(StoreManager.self) private var store
-
-    var body: some View {
+    private var actionSection: some View {
         VStack(spacing: 16) {
             ProductView(id: StoreManager.unlimitedProductID)
                 .productViewStyle(GlassProductViewStyle())

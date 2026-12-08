@@ -4,6 +4,7 @@ import StoreKit
 
 struct CocktailDetailView: View {
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let cocktail: Cocktail
     private let onDone: (() -> Void)?
@@ -13,6 +14,7 @@ struct CocktailDetailView: View {
     init(cocktail: Cocktail, onDone: (() -> Void)? = nil) {
         self.cocktail = cocktail
         self.onDone = onDone
+        self._backgroundColor = State(initialValue: cocktail.artworkTint)
     }
 
     var body: some View {
@@ -27,11 +29,6 @@ struct CocktailDetailView: View {
         }
         .animation(.easeInOut(duration: 0.2), value: isEditing)
         .background { CocktailGradientBackground(backgroundColor: backgroundColor) }
-        // Computed here rather than in `init`, which runs on every parent update
-        // and would sample the artwork each time only for @State to discard it.
-        .onAppear {
-            if backgroundColor == nil { backgroundColor = cocktail.artworkTint }
-        }
         // On the container rather than `detailView`, which is recreated each time
         // editing ends — that would count one visit as several views.
         .task {
@@ -47,18 +44,16 @@ struct CocktailDetailView: View {
         isEditing = false
     }
 
-    // Each section is its own view so a change one section reads (say, the
-    // favourite flag in the toolbar) doesn't re-run the others.
     private var detailView: some View {
         ScrollView {
             GlassEffectContainer(spacing: 18) {
                 VStack(spacing: 18) {
-                    CocktailDetailArtwork(cocktail: cocktail)
-                    CocktailDetailTitle(cocktail: cocktail)
-                    CocktailPropertiesPill(cocktail: cocktail)
-                    CocktailIngredientsCard(cocktail: cocktail, role: .core)
-                    CocktailIngredientsCard(cocktail: cocktail, role: .garnish)
-                    CocktailNotesCard(cocktail: cocktail)
+                    imageSection
+                    titleSection
+                    propertiesPill
+                    ingredientListCard(cocktail.coreIngredients)
+                    ingredientListCard(cocktail.garnishIngredients, title: "Garnish", hideWhenEmpty: true)
+                    if !cocktail.notes.isEmpty { notesCard }
                 }
                 .padding(.horizontal)
                 .padding(.top, 12)
@@ -69,51 +64,10 @@ struct CocktailDetailView: View {
         .toolbar { toolbarContent }
     }
 
-    // MARK: - Toolbar
+    // MARK: - View Components
 
-    @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
-        ToolbarItem(placement: .automatic) {
-            Button {
-                withAnimation {
-                    cocktail.isFavourite.toggle()
-                }
-            } label: {
-                Label(
-                    cocktail.isFavourite ? "Remove from Favourites" : "Add to Favourites",
-                    systemImage: cocktail.isFavourite ? "star.fill" : "star"
-                )
-                .contentTransition(.symbolEffect(.replace))
-                .symbolEffect(.bounce, value: cocktail.isFavourite)
-            }
-            .foregroundStyle(cocktail.isFavourite ? .yellow : .primary)
-            .sensoryFeedback(.impact(weight: .light), trigger: cocktail.isFavourite)
-        }
-
-        ToolbarItem(placement: .automatic) {
-            CocktailShareLink(cocktail: cocktail)
-        }
-
-        if let onDone, !isEditing {
-            ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close) { onDone() }
-            }
-        }
-
-        ToolbarSpacer()
-
-        ToolbarItem(placement: .confirmationAction) {
-            Button("Edit", systemImage: "pencil") { isEditing = true }
-        }
-    }
-}
-
-// MARK: - Sections
-
-private struct CocktailDetailArtwork: View {
-    let cocktail: Cocktail
-
-    var body: some View {
+    @ViewBuilder
+    private var imageSection: some View {
         if cocktail.displayImage.isCustom {
             cocktail.displayImage.view(placeholder: cocktail.glass.imageNameFilled)
                 .scaledToFill()
@@ -129,12 +83,9 @@ private struct CocktailDetailArtwork: View {
                 .offset(y: -9)
         }
     }
-}
 
-private struct CocktailDetailTitle: View {
-    let cocktail: Cocktail
-
-    var body: some View {
+    @ViewBuilder
+    private var titleSection: some View {
         VStack(spacing: 8) {
             (cocktail.name.isEmpty ? Text("Unnamed Cocktail") : Text(cocktail.name))
                 .font(.largeTitle.bold())
@@ -154,13 +105,9 @@ private struct CocktailDetailTitle: View {
             .font(.subheadline)
         }
     }
-}
 
-private struct CocktailPropertiesPill: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let cocktail: Cocktail
-
-    var body: some View {
+    @ViewBuilder
+    private var propertiesPill: some View {
         Group {
             // Stacked at accessibility sizes rather than squeezing the labels
             // into thirds of the width.
@@ -199,19 +146,11 @@ private struct CocktailPropertiesPill: View {
         }
         .frame(maxWidth: .infinity)
     }
-}
 
-/// The core ingredients card (always shown) or the garnish card (only when
-/// the recipe has garnishes).
-private struct CocktailIngredientsCard: View {
-    let cocktail: Cocktail
-    let role: IngredientRole
-
-    var body: some View {
-        let ingredients = role == .core ? cocktail.coreIngredients : cocktail.garnishIngredients
-
-        if role == .core || !ingredients.isEmpty {
-            CocktailSectionCard(title: role == .core ? "Ingredients" : "Garnish") {
+    @ViewBuilder
+    private func ingredientListCard(_ ingredients: [RecipeIngredient], title: LocalizedStringKey = "Ingredients", hideWhenEmpty: Bool = false) -> some View {
+        if !hideWhenEmpty || !ingredients.isEmpty {
+            CocktailSectionCard(title: title) {
                 if !ingredients.isEmpty {
                     VStack(spacing: 16) {
                         ForEach(ingredients) { ingredientRow(for: $0) }
@@ -221,6 +160,54 @@ private struct CocktailIngredientsCard: View {
                         .foregroundStyle(.secondary)
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var notesCard: some View {
+        CocktailSectionCard(title: "Notes") {
+            Text(cocktail.notes)
+                .lineSpacing(6)
+        }
+    }
+
+    // MARK: - Toolbar
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .automatic) {
+            Button {
+                withAnimation {
+                    cocktail.isFavourite.toggle()
+                }
+            } label: {
+                Label(
+                    cocktail.isFavourite ? "Remove from Favourites" : "Add to Favourites",
+                    systemImage: cocktail.isFavourite ? "star.fill" : "star"
+                )
+                .contentTransition(.symbolEffect(.replace))
+                .symbolEffect(.bounce, value: cocktail.isFavourite)
+            }
+            .foregroundStyle(cocktail.isFavourite ? .yellow : .primary)
+            .sensoryFeedback(.impact(weight: .light), trigger: cocktail.isFavourite)
+        }
+
+        ToolbarItem(placement: .automatic) {
+            if let shareItem = CocktailTransferable(cocktail: cocktail) {
+                ShareLink(item: shareItem, preview: SharePreview(cocktail.name, image: Image(cocktail.glass.imageNameEmpty)))
+            }
+        }
+
+        if let onDone, !isEditing {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(role: .close) { onDone() }
+            }
+        }
+
+        ToolbarSpacer()
+
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Edit", systemImage: "pencil") { isEditing = true }
         }
     }
 
@@ -247,31 +234,6 @@ private struct CocktailIngredientsCard: View {
                 }
                 Spacer()
             }
-        }
-    }
-}
-
-private struct CocktailNotesCard: View {
-    let cocktail: Cocktail
-
-    var body: some View {
-        if !cocktail.notes.isEmpty {
-            CocktailSectionCard(title: "Notes") {
-                Text(cocktail.notes)
-                    .lineSpacing(6)
-            }
-        }
-    }
-}
-
-/// Its own view so the recipe is only re-encoded for sharing when the
-/// fields it reads change, not on every detail view update.
-private struct CocktailShareLink: View {
-    let cocktail: Cocktail
-
-    var body: some View {
-        if let shareItem = CocktailTransferable(cocktail: cocktail) {
-            ShareLink(item: shareItem, preview: SharePreview(cocktail.name, image: Image(cocktail.glass.imageNameEmpty)))
         }
     }
 }

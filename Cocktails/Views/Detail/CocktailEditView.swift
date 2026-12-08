@@ -9,6 +9,7 @@ struct CocktailEditView: View {
     @State private var draft: CocktailDraft
     @State private var backgroundColor: Color?
     @State private var photoItem: PhotosPickerItem?
+    @State private var showPhotoPicker = false
     @State private var ingredientPickerIndex: Int?
     /// A row the user removed from its edit sheet; deleted once the sheet has
     /// closed, since the sheet is still bound to the row while it dismisses.
@@ -37,6 +38,7 @@ struct CocktailEditView: View {
         let draft = CocktailDraft(from: cocktail)
         self.initialDraft = draft
         self._draft = State(initialValue: draft)
+        self._backgroundColor = State(initialValue: draft.artworkTint)
     }
 
     init(draft: CocktailDraft = CocktailDraft(), onSave: ((Cocktail) -> Void)? = nil) {
@@ -46,6 +48,7 @@ struct CocktailEditView: View {
         self.externalBackground = nil
         self.initialDraft = draft
         self._draft = State(initialValue: draft)
+        self._backgroundColor = State(initialValue: draft.artworkTint)
     }
 
     /// Returns to the detail view when editing in place; otherwise dismisses the sheet.
@@ -85,11 +88,7 @@ struct CocktailEditView: View {
         .onChange(of: draft.glass) { updateBackground() }
         .onChange(of: draft.imageData) { updateBackground() }
         .onChange(of: photoItem) { loadPhoto() }
-        // The tint is computed here, not in `init`, which re-runs on every parent
-        // update. When embedded, the detail view has already set it.
-        .onAppear {
-            if background.wrappedValue == nil { updateBackground() }
-        }
+        .onAppear { updateBackground() }
         .sheet(isPresented: .init(presence: $ingredientPickerIndex), onDismiss: removePendingIngredient) {
             if let index = ingredientPickerIndex, index < draft.ingredients.count {
                 IngredientRowEditSheet(draft: $draft.ingredients[index]) {
@@ -102,13 +101,54 @@ struct CocktailEditView: View {
 
     // MARK: - Sections
 
+    @ViewBuilder
     private var imageSection: some View {
-        EditableCocktailArtwork(
-            image: draft.displayImage,
-            placeholder: draft.glass.imageNameFilled,
-            imageData: $draft.imageData,
-            photoItem: $photoItem
-        )
+        Group {
+            // With a custom photo, tapping offers Choose/Remove (as in Contacts);
+            // otherwise it goes straight to the photo picker.
+            if draft.displayImage.isCustom {
+                Menu {
+                    Button("Choose Photo", systemImage: "photo") { showPhotoPicker = true }
+                    Button("Remove Photo", systemImage: "trash", role: .destructive) {
+                        photoItem = nil
+                        draft.imageData = nil
+                    }
+                } label: {
+                    imageLabel
+                }
+            } else {
+                Button { showPhotoPicker = true } label: { imageLabel }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(draft.displayImage.isCustom ? "Edit Photo" : "Add Photo"))
+        .photosPicker(isPresented: $showPhotoPicker, selection: $photoItem, matching: .images)
+    }
+
+    private var imageLabel: some View {
+        ZStack(alignment: .bottomTrailing) {
+            if draft.displayImage.isCustom {
+                draft.displayImage.view(placeholder: draft.glass.imageNameFilled)
+                    .scaledToFill()
+                    .frame(width: 190, height: 190)
+                    .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+                    .padding(8)
+                    .glassEffect(in: RoundedRectangle(cornerRadius: 40, style: .continuous))
+            } else {
+                // Matches the detail view so the edit cross-fade doesn't jump.
+                draft.displayImage.view(placeholder: draft.glass.imageNameFilled)
+                    .scaledToFit()
+                    .frame(width: 180, height: 180)
+                    .offset(y: -9)
+            }
+
+            Image(systemName: "camera.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(7)
+                .background(.thinMaterial, in: Circle())
+                .offset(x: 2, y: 2)
+        }
     }
 
     @ViewBuilder
@@ -493,66 +533,6 @@ struct CocktailEditView: View {
         let ingredient = Ingredient(id: draft.id, name: draft.name, type: draft.type)
         modelContext.insert(ingredient)
         return ingredient
-    }
-}
-
-/// The editor's photo button. A separate view so that typing in the name or
-/// notes fields, which updates the draft, doesn't re-run it.
-private struct EditableCocktailArtwork: View {
-    let image: DisplayImageSource
-    let placeholder: String
-    @Binding var imageData: Data?
-    @Binding var photoItem: PhotosPickerItem?
-
-    @State private var showPhotoPicker = false
-
-    var body: some View {
-        Group {
-            // With a custom photo, tapping offers Choose/Remove (as in Contacts);
-            // otherwise it goes straight to the photo picker.
-            if image.isCustom {
-                Menu {
-                    Button("Choose Photo", systemImage: "photo") { showPhotoPicker = true }
-                    Button("Remove Photo", systemImage: "trash", role: .destructive) {
-                        photoItem = nil
-                        imageData = nil
-                    }
-                } label: {
-                    label
-                }
-            } else {
-                Button { showPhotoPicker = true } label: { label }
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(image.isCustom ? "Edit Photo" : "Add Photo"))
-        .photosPicker(isPresented: $showPhotoPicker, selection: $photoItem, matching: .images)
-    }
-
-    private var label: some View {
-        ZStack(alignment: .bottomTrailing) {
-            if image.isCustom {
-                image.view(placeholder: placeholder)
-                    .scaledToFill()
-                    .frame(width: 190, height: 190)
-                    .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-                    .padding(8)
-                    .glassEffect(in: RoundedRectangle(cornerRadius: 40, style: .continuous))
-            } else {
-                // Matches the detail view so the edit cross-fade doesn't jump.
-                image.view(placeholder: placeholder)
-                    .scaledToFit()
-                    .frame(width: 180, height: 180)
-                    .offset(y: -9)
-            }
-
-            Image(systemName: "camera.fill")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .padding(7)
-                .background(.thinMaterial, in: Circle())
-                .offset(x: 2, y: 2)
-        }
     }
 }
 

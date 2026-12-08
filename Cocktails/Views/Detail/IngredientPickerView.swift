@@ -17,7 +17,11 @@ struct IngredientPickerView: View {
         return allIngredients.filter { $0.localizedName.localizedStandardContains(searchText) }
     }
 
-    private func showAddSuggestion(in filtered: [Ingredient]) -> Bool {
+    private var groupedIngredients: [(IngredientType, [Ingredient])] {
+        filtered.groupedByType()
+    }
+
+    private var showAddSuggestion: Bool {
         let trimmed = searchText.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return false }
         return !filtered.contains {
@@ -26,13 +30,10 @@ struct IngredientPickerView: View {
     }
 
     var body: some View {
-        // Filtered once per keystroke rather than once per use.
-        let filtered = filtered
-
         ScrollView {
             AdaptiveGrid(.ingredients) {
                 if searchText.isEmpty {
-                    ForEach(filtered.groupedByType(), id: \.0) { type, items in
+                    ForEach(groupedIngredients, id: \.0) { type, items in
                         Section {
                             ForEach(items) { ingredient in
                                 pickerCell(for: ingredient)
@@ -49,7 +50,7 @@ struct IngredientPickerView: View {
                         ForEach(filtered) { ingredient in
                             pickerCell(for: ingredient)
                         }
-                        if showAddSuggestion(in: filtered) {
+                        if showAddSuggestion {
                             addCell
                         }
                     }
