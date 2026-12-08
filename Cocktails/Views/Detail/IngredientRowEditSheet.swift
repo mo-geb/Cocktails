@@ -7,6 +7,7 @@ struct IngredientRowEditSheet: View {
 
     @State private var showPicker = false
     @State private var detent: PresentationDetent = .medium
+    @FocusState private var focusedField: Field?
     @Environment(\.dismiss) private var dismiss
 
     private var isEmpty: Bool { draft.ingredient.name.isEmpty }
@@ -29,11 +30,16 @@ struct IngredientRowEditSheet: View {
             }
             .background(Color(.systemGroupedBackground))
             .scrollDismissesKeyboard(.interactively)
-            .dismissKeyboardOnTap()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) { dismiss() }
+                }
+                // The decimal pad has no Return key, and Return in the
+                // multi-line note adds a line, so give both a way out.
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button(role: .confirm) { focusedField = nil }
                 }
             }
             .navigationDestination(isPresented: $showPicker) {
@@ -94,6 +100,7 @@ struct IngredientRowEditSheet: View {
                     set: { draft.amount = $0 == 0 ? nil : $0 }
                 ), format: .number)
                 .keyboardType(.decimalPad)
+                .focused($focusedField, equals: .amount)
                 .multilineTextAlignment(.trailing)
                 .fixedSize()
                 .padding(.horizontal, 10)
@@ -131,10 +138,17 @@ struct IngredientRowEditSheet: View {
             Divider().padding(.leading, 16)
 
             TextField("e.g. Sweet Vermouth, fresh-squeezed", text: $draft.note, axis: .vertical)
+                .focused($focusedField, equals: .note)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 13)
         }
         .cardBackground(cornerRadius: CornerRadius.smallCard)
+    }
+}
+
+extension IngredientRowEditSheet {
+    private enum Field: Hashable {
+        case amount, note
     }
 }
 

@@ -16,6 +16,11 @@ struct CocktailEditView: View {
     @State private var pendingRemovalID: RecipeIngredientDraft.ID?
     @State private var showDeleteConfirmation = false
     @State private var saveHapticTrigger = false
+    @FocusState private var focusedField: Field?
+
+    private enum Field: Hashable {
+        case name, notes
+    }
 
     private let originalCocktail: Cocktail?
     /// Snapshot of the draft at open time, used to detect whether the user changed anything.
@@ -77,7 +82,6 @@ struct CocktailEditView: View {
         // Enables swipe-to-delete on the ingredient rows inside this scroll view.
         .swipeActionsContainer()
         .scrollDismissesKeyboard(.interactively)
-        .dismissKeyboardOnTap()
         .background {
             if externalBackground == nil {
                 CocktailGradientBackground(backgroundColor: background.wrappedValue)
@@ -158,6 +162,7 @@ struct CocktailEditView: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal)
             .submitLabel(.done)
+            .focused($focusedField, equals: .name)
     }
 
     @ViewBuilder
@@ -384,6 +389,7 @@ struct CocktailEditView: View {
         CocktailSectionCard(title: "Notes") {
             TextField("Add preparation notes…", text: $draft.notes, axis: .vertical)
                 .font(.body)
+                .focused($focusedField, equals: .notes)
         }
     }
 
@@ -398,6 +404,12 @@ struct CocktailEditView: View {
         ToolbarItem(placement: .confirmationAction) {
             Button(role: .confirm) { save() }
                 .disabled(draft.name.trimmingCharacters(in: .whitespaces).isEmpty || hasIncompleteIngredient)
+        }
+
+        // Return in the multi-line notes field adds a line, so give it a way out.
+        ToolbarItemGroup(placement: .keyboard) {
+            Spacer()
+            Button(role: .confirm) { focusedField = nil }
         }
     }
 
