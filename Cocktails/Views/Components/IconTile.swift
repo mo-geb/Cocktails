@@ -49,7 +49,7 @@ struct ActionCard<Trailing: View>: View {
             .contentShape(Rectangle())
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
-            .cardBackground(cornerRadius: 18)
+            .cardBackground(cornerRadius: CornerRadius.smallCard)
         }
         .buttonStyle(.plain)
     }

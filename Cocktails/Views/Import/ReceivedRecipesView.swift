@@ -32,7 +32,7 @@ struct ReceivedRecipesView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(allImported ? "Done" : "Cancel") { onDismiss() }
+                    Button(role: .close) { onDismiss() }
                 }
                 if let package, !allImported {
                     ToolbarItem(placement: .primaryAction) {

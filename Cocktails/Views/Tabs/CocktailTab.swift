@@ -104,7 +104,7 @@ struct CocktailTab: View {
 
         if isSelecting {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { stopSelecting() }
+                Button(role: .cancel) { stopSelecting() }
             }
             
             ToolbarItem(placement: .bottomBar) {

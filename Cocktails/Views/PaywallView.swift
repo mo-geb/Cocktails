@@ -30,7 +30,7 @@ struct PaywallView: View {
             .restoreOutcomeAlert(store)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Not Now") { dismiss() }
+                    Button(role: .close) { dismiss() }
                 }
             }
         }

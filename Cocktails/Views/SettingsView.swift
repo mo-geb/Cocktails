@@ -135,7 +135,7 @@ struct SettingsView: View {
             .foregroundStyle(.tint)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
-            .cardBackground(cornerRadius: 18)
+            .cardBackground(cornerRadius: CornerRadius.smallCard)
         }
     }
 
@@ -196,7 +196,7 @@ struct SettingsView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .cardBackground(cornerRadius: 18)
+        .cardBackground(cornerRadius: CornerRadius.smallCard)
         .accessibilityElement(children: .combine)
     }
 

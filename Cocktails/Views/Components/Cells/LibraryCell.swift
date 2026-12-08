@@ -17,7 +17,7 @@ struct LibraryCell: View {
                     startPoint: .top,
                     endPoint: .bottom
                 )
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: CornerRadius.card, style: .continuous))
             }
 
             VStack(spacing: 0) {
@@ -52,7 +52,7 @@ struct LibraryCell: View {
         }
         .frame(maxWidth: .infinity)
         .aspectRatio(0.8, contentMode: .fit)
-        .cardBackground(cornerRadius: 22)
+        .cardBackground(cornerRadius: CornerRadius.card)
         .onAppear {
             if let uiImage = UIImage(named: source.imageName) {
                 accentColor = uiImage.dominantColor().map { Color($0) }

@@ -8,7 +8,7 @@ struct CocktailPreviewCell: View {
 
     @State private var bgColor: Color? = nil
 
-    private let cornerRadius: CGFloat = 22
+    private let cornerRadius = CornerRadius.card
     private let wellArtSize: CGFloat = 116
     private let wellVerticalPadding: CGFloat = 11
 
@@ -27,7 +27,6 @@ struct CocktailPreviewCell: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(1, accessibility: 2)
-                .minimumScaleFactor(0.8)
             }
             .padding(8)
             .padding(.bottom, 6)

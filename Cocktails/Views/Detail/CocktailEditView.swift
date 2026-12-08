@@ -191,7 +191,7 @@ struct CocktailEditView: View {
                 }
             }
         }
-        .glassEffect(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .glassEffect(in: RoundedRectangle(cornerRadius: CornerRadius.card, style: .continuous))
     }
 
     @ViewBuilder
@@ -229,11 +229,11 @@ struct CocktailEditView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: CornerRadius.control, style: .continuous)
                     .fill(isSelected ? Color.accentColor.opacity(0.12) : Color.clear)
             }
             .overlay {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: CornerRadius.control, style: .continuous)
                     .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 1.5)
             }
         }
@@ -392,11 +392,11 @@ struct CocktailEditView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button("Cancel") { finish() }
+            Button(role: .cancel) { finish() }
         }
 
         ToolbarItem(placement: .confirmationAction) {
-            Button("Save") { save() }
+            Button(role: .confirm) { save() }
                 .disabled(draft.name.trimmingCharacters(in: .whitespaces).isEmpty || hasIncompleteIngredient)
         }
     }

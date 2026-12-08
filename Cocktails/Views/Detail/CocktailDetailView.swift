@@ -118,7 +118,7 @@ struct CocktailDetailView: View {
                     propertyPill(imageName: cocktail.method.customImageName, label: cocktail.method.localizedName)
                 }
                 .padding(.vertical, 16)
-                .glassEffect(in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .glassEffect(in: RoundedRectangle(cornerRadius: CornerRadius.card, style: .continuous))
             } else {
                 HStack(spacing: 0) {
                     propertyPill(imageName: cocktail.glass.imageNameEmpty, label: cocktail.glass.localizedName)

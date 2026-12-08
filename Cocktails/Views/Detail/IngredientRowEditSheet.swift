@@ -33,7 +33,7 @@ struct IngredientRowEditSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(role: .confirm) { dismiss() }
                 }
             }
             .navigationDestination(isPresented: $showPicker) {
@@ -79,7 +79,7 @@ struct IngredientRowEditSheet: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .cardBackground(cornerRadius: 20)
+        .cardBackground(cornerRadius: CornerRadius.smallCard)
     }
 
     // MARK: - Measurement
@@ -111,7 +111,7 @@ struct IngredientRowEditSheet: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 13)
-        .cardBackground(cornerRadius: 16)
+        .cardBackground(cornerRadius: CornerRadius.smallCard)
         .onChange(of: draft.unit) {
             if !draft.unit.takesAmount { draft.amount = nil }
         }
@@ -134,7 +134,7 @@ struct IngredientRowEditSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 13)
         }
-        .cardBackground(cornerRadius: 16)
+        .cardBackground(cornerRadius: CornerRadius.smallCard)
     }
 }
 

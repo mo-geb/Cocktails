@@ -16,7 +16,7 @@ struct IngredientGridCell: View {
                     .scaledToFit()
                     .padding(4)
             }
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: CornerRadius.smallCard, style: .continuous))
             // Rasterize the visual label so text, artwork, and background move
             // as one image when the grid reorders stocked ingredients.
             .drawingGroup()
@@ -75,7 +75,7 @@ struct IngredientCard<Art: View>: View {
         }
         .padding(.all, 4)
         .frame(maxWidth: .infinity)
-        .cardBackground(cornerRadius: 18)
+        .cardBackground(cornerRadius: CornerRadius.smallCard)
     }
 }
 
@@ -116,7 +116,7 @@ func addIngredientCell(name: String) -> some View {
             .padding(12)
     }
     .overlay {
-        RoundedRectangle(cornerRadius: 18, style: .continuous)
+        RoundedRectangle(cornerRadius: CornerRadius.smallCard, style: .continuous)
             .strokeBorder(Color.accentColor.opacity(0.55), lineWidth: 1.5)
     }
 }

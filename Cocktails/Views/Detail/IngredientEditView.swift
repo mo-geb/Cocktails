@@ -52,7 +52,7 @@ struct IngredientEditView: View {
                             previewImage
                                 .view(placeholder: type.imageName)
                                 .scaledToFit()
-                                .frame(width: 64, height: 64)
+                                .scaledFrame(64, relativeTo: .title3)
                                 .overlay(alignment: .bottomTrailing) {
                                     Image(systemName: "pencil.circle.fill")
                                         .symbolRenderingMode(.palette)
@@ -92,12 +92,11 @@ struct IngredientEditView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { dismiss() }
+                Button(role: .cancel) { dismiss() }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Save") { save() }
+                Button(role: .confirm) { save() }
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-                    .fontWeight(.semibold)
             }
         }
         .sheet(isPresented: $showImagePicker) {

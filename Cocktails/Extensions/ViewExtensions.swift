@@ -2,10 +2,20 @@ import UIKit
 import SwiftUI
 import SwiftData
 
+/// The app's corner radii. For a shape nested inside a card, use ConcentricRectangle.
+enum CornerRadius {
+    /// Cocktail, library and section cards.
+    static let card: CGFloat = 24
+    /// Ingredient cells, action cards, list-like rows.
+    static let smallCard: CGFloat = 18
+    /// Chips and image tiles inside a card.
+    static let control: CGFloat = 12
+}
+
 extension View {
     /// A solid content card for use on a grouped background. Glass is reserved
     /// for controls and navigation, which float above content.
-    func cardBackground(cornerRadius: CGFloat = 24) -> some View {
+    func cardBackground(cornerRadius: CGFloat = CornerRadius.card) -> some View {
         background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
     }
 

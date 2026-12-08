@@ -11,7 +11,7 @@ struct CocktailGridCell: View {
 
     @State private var bgColor: Color? = nil
 
-    private let cornerRadius: CGFloat = 22
+    private let cornerRadius = CornerRadius.card
     private let wellArtSize: CGFloat = 116
     private let wellVerticalPadding: CGFloat = 11
 
@@ -37,7 +37,6 @@ struct CocktailGridCell: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1, accessibility: 2)
-                    .minimumScaleFactor(0.8)
                 }
                 .padding(8)
                 .padding(.bottom, 6)
@@ -148,9 +147,9 @@ func addCocktailCell(name: String, action: @escaping () -> Void) -> some View {
         .padding(.bottom, 6)
         .contentShape(Rectangle())
         .frame(maxWidth: .infinity)
-        .cardBackground(cornerRadius: 22)
+        .cardBackground(cornerRadius: CornerRadius.card)
         .overlay {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
+            RoundedRectangle(cornerRadius: CornerRadius.card, style: .continuous)
                 .strokeBorder(Color.accentColor.opacity(0.55), lineWidth: 1.5)
         }
         .accessibilityElement(children: .combine)

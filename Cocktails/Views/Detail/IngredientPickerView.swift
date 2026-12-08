@@ -104,7 +104,7 @@ struct IngredientPickerView: View {
             }
             .overlay {
                 if isSelected {
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: CornerRadius.smallCard, style: .continuous)
                         .strokeBorder(Color.accentColor, lineWidth: 2.5)
                 }
             }

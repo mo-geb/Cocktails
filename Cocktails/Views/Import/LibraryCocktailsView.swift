@@ -93,7 +93,7 @@ struct LibraryCocktailsView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
-            .cardBackground(cornerRadius: 18)
+            .cardBackground(cornerRadius: CornerRadius.smallCard)
             .padding(.horizontal)
             .padding(.top, 12)
             .padding(.bottom, 4)

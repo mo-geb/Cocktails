@@ -20,7 +20,7 @@ struct IngredientImagePickerSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                 }
                 if selectedImageName != nil {
                     ToolbarItem(placement: .confirmationAction) {
@@ -49,9 +49,9 @@ struct IngredientImagePickerSheet: View {
                 .frame(maxWidth: .infinity)
                 .aspectRatio(1, contentMode: .fit)
                 .background(isSelected ? Color.accentColor.opacity(0.15) : Color(.secondarySystemGroupedBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .clipShape(RoundedRectangle(cornerRadius: CornerRadius.control))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: CornerRadius.control)
                         .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 2.5)
                 )
         }
