@@ -21,6 +21,9 @@ struct CocktailTab: View {
         NavigationStack {
             mainContent
                 .navigationTitle(isSelecting ? selectionTitle : "Cocktails")
+                // Keeps the bar one height. A collapsible large title re-expands
+                // under the open detail, which shifts the list and makes it jump back.
+                .toolbarTitleDisplayMode(.inlineLarge)
                 .toolbar { toolbarContent }
                 .cocktailZoomDestination($viewedCocktail, in: zoomNamespace)
                 // As in Photos, selection actions take over the bottom of the screen.
