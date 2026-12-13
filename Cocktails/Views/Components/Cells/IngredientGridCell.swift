@@ -17,9 +17,6 @@ struct IngredientGridCell: View {
                     .padding(4)
             }
             .contentShape(RoundedRectangle(cornerRadius: CornerRadius.smallCard, style: .continuous))
-            // Rasterize the visual label so text, artwork, and background move
-            // as one image when the grid reorders stocked ingredients.
-            .drawingGroup()
             .accessibilityElement(children: .combine)
             .accessibilityValue(ingredient.isStocked ? Text("Stocked") : Text("Not stocked"))
             .accessibilityHint(Text("Toggles whether you have this ingredient."))

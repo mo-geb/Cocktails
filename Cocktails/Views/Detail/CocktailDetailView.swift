@@ -29,6 +29,10 @@ struct CocktailDetailView: View {
         }
         .animation(.easeInOut(duration: 0.2), value: isEditing)
         .background { CocktailGradientBackground(backgroundColor: backgroundColor) }
+        // The detail has no title. Left to inherit the list's large title, the bar
+        // keeps an empty large-title area here and the list below re-lays out
+        // its insets when the pop finishes, so it jumps up.
+        .navigationBarTitleDisplayMode(.inline)
         // On the container rather than `detailView`, which is recreated each time
         // editing ends — that would count one visit as several views.
         .task {
