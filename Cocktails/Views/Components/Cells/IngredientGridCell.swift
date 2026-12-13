@@ -17,6 +17,9 @@ struct IngredientGridCell: View {
                     .padding(4)
             }
             .contentShape(RoundedRectangle(cornerRadius: CornerRadius.smallCard, style: .continuous))
+            // Move the tile as one unit when the grid reorders, so name and
+            // artwork don't animate at different speeds.
+            .geometryGroup()
             .accessibilityElement(children: .combine)
             .accessibilityValue(ingredient.isStocked ? Text("Stocked") : Text("Not stocked"))
             .accessibilityHint(Text("Toggles whether you have this ingredient."))
