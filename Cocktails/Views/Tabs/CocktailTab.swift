@@ -77,6 +77,7 @@ struct CocktailTab: View {
                                         cocktail: cocktail,
                                         isSelected: selection.contains(cocktail.id),
                                         isSelecting: isSelecting,
+                                        showsSource: appState.cocktailGrouping != .source,
                                         onDelete: isSelecting ? nil : { appState.confirmDeleteCocktail(cocktail) }
                                     ) {
                                         if isSelecting {

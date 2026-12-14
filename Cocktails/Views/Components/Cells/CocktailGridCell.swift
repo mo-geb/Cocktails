@@ -6,6 +6,9 @@ struct CocktailGridCell: View {
     var footerLabel: String? = nil
     var isSelected: Bool = false
     var isSelecting: Bool = false
+    /// Off where the surrounding screen already names the source, such as a
+    /// list grouped by source.
+    var showsSource: Bool = true
     var onDelete: (() -> Void)? = nil
     let onTap: () -> Void
 
@@ -92,6 +95,26 @@ struct CocktailGridCell: View {
             artSize: wellArtSize,
             verticalPadding: wellVerticalPadding
         )
+        .overlay(alignment: .topLeading) {
+            // Your own recipes need no badge; only library sources are marked.
+            if showsSource && cocktail.source != .custom {
+                // Laid out exactly like the favourite star so the two mirror each
+                // other: a hidden star reserves the same box, and the logo is
+                // centred on it. The logos fill only about 70% of their canvas,
+                // so they're scaled up to match the star's visible size.
+                Image(systemName: "star.fill")
+                    .font(.subheadline)
+                    .hidden()
+                    .overlay {
+                        Image(cocktail.source.imageName)
+                            .resizable()
+                            .scaledToFit()
+                            .scaleEffect(1.2)
+                            .accessibilityLabel(Text(cocktail.source.localizedName))
+                    }
+                    .padding(8)
+            }
+        }
         .overlay(alignment: .topTrailing) {
             if isSelecting {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")

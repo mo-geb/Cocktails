@@ -17,9 +17,12 @@ struct IngredientGridCell: View {
                     .padding(4)
             }
             .contentShape(RoundedRectangle(cornerRadius: CornerRadius.smallCard, style: .continuous))
-            // Rasterize the visual label so text, artwork, and background move
-            // as one image when the grid reorders stocked ingredients.
-            .drawingGroup()
+            // Moves the card as one unit when the stocked-first sort repositions
+            // it. Without this the name and artwork interpolate their own frames
+            // and drift apart from the card. Not `drawingGroup()`: that renders
+            // every cell offscreen through Metal as it scrolls into view, which
+            // makes scrolling stutter.
+            .geometryGroup()
             .accessibilityElement(children: .combine)
             .accessibilityValue(ingredient.isStocked ? Text("Stocked") : Text("Not stocked"))
             .accessibilityHint(Text("Toggles whether you have this ingredient."))
@@ -52,10 +55,13 @@ struct IngredientCard<Art: View>: View {
     let name: String
     var isDimmed = false
     @ViewBuilder var art: () -> Art
-    @ScaledMetric(relativeTo: .caption) private var contentHeight: CGFloat = 84
+
+    /// Width ÷ height of the whole card, matching the cocktail cards.
+    private static var aspectRatio: CGFloat { 0.86 }
+    private static var inset: CGFloat { 4 }
 
     var body: some View {
-        IngredientCardLayout(contentHeight: contentHeight) {
+        IngredientCardLayout(aspectRatio: Self.aspectRatio, inset: Self.inset) {
             art()
                 .aspectRatio(1, contentMode: .fit)
                 .frame(maxWidth: .infinity)
@@ -73,21 +79,25 @@ struct IngredientCard<Art: View>: View {
                 .padding(.vertical, 6)
                 .frame(maxWidth: .infinity)
         }
-        .padding(.all, 4)
+        .padding(.all, Self.inset)
         .frame(maxWidth: .infinity)
         .cardBackground(cornerRadius: CornerRadius.smallCard)
     }
 }
 
 /// Gives the name its full height and the artwork the remaining space.
-/// Only exceptionally long names grow beyond the shared compact card height.
+/// The card keeps the shared aspect ratio; only exceptionally long names
+/// grow it taller.
 private struct IngredientCardLayout: Layout {
-    let contentHeight: CGFloat
+    /// Width ÷ height of the card, including the `inset` padding around this layout.
+    let aspectRatio: CGFloat
+    let inset: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? 72
         let textSize = subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil))
-        return CGSize(width: width, height: max(contentHeight, textSize.height + 20))
+        let ratioHeight = (width + inset * 2) / aspectRatio - inset * 2
+        return CGSize(width: width, height: max(ratioHeight, textSize.height + 20))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
