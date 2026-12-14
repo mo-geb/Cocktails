@@ -21,21 +21,20 @@ enum MeasurementUnit: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    func displayText(for value: Double) -> String {
-        if self == .fill { return localizedName }
-        if self == .none { return value == 0 ? "" : formatAmount(value) }
-
-        let number = value.truncatingRemainder(dividingBy: 1) == 0 ? "\(Int(value))" : formatAmount(value)
-
+    /// "2 dashes", "1,5 Barlöffel". The amount is passed twice: formatted for
+    /// display, and as a Double that picks the plural form in each language.
+    private func displayText(for value: Double) -> String {
+        let number = value.formatted(.number.precision(.fractionLength(0...2)))
         switch self {
         case .ml:    return "\(number) ml"
         case .oz:    return "\(number) oz"
-        case .dash:  return "\(number) dash"
-        case .bsp:   return "\(number) bsp"
-        case .piece: return "\(number) piece"
-        case .part:  return "\(number) part"
-        case .leaf:  return "\(number) leaf"
-        default:     return ""
+        case .dash:  return String(localized: "amount.dash \(number) \(value)", comment: "Recipe amount: formatted number, then a plural selector")
+        case .bsp:   return String(localized: "amount.bsp \(number) \(value)", comment: "Recipe amount: formatted number, then a plural selector")
+        case .piece: return String(localized: "amount.piece \(number) \(value)", comment: "Recipe amount: formatted number, then a plural selector")
+        case .part:  return String(localized: "amount.part \(number) \(value)", comment: "Recipe amount: formatted number, then a plural selector")
+        case .leaf:  return String(localized: "amount.leaf \(number) \(value)", comment: "Recipe amount: formatted number, then a plural selector")
+        case .fill:  return localizedName
+        case .none:  return number
         }
     }
 
@@ -44,11 +43,6 @@ enum MeasurementUnit: String, Codable, CaseIterable, Identifiable {
     func amountLabel(_ amount: Double?) -> String? {
         if self == .fill { return localizedName }
         guard let amount, amount > 0 else { return nil }
-        let text = displayText(for: amount)
-        return text.isEmpty ? nil : text
-    }
-
-    private func formatAmount(_ value: Double) -> String {
-        value.formatted(.number.precision(.fractionLength(0...2)))
+        return displayText(for: amount)
     }
 }

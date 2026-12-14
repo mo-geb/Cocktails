@@ -94,3 +94,49 @@ extension Cocktail {
     }
 }
 
+// MARK: - Saving
+
+extension CocktailDraft {
+    /// Inserts a new cocktail built from this draft.
+    @discardableResult
+    func insertCocktail(into context: ModelContext) -> Cocktail {
+        let cocktail = Cocktail(name: name.trimmingCharacters(in: .whitespaces))
+        context.insert(cocktail)
+        apply(to: cocktail, in: context)
+        return cocktail
+    }
+
+    /// Writes this draft over `cocktail`, replacing its recipe rows.
+    func apply(to cocktail: Cocktail, in context: ModelContext) {
+        cocktail.name = name.trimmingCharacters(in: .whitespaces)
+        cocktail.notes = notes
+        cocktail.glass = glass
+        cocktail.method = method
+        cocktail.ice = ice
+        cocktail.source = source
+        cocktail.isFavourite = isFavourite
+        cocktail.imageData = imageData
+        cocktail.imageName = imageName
+
+        for existing in cocktail.ingredients ?? [] {
+            context.delete(existing)
+        }
+        cocktail.ingredients = []
+
+        // The draft's order is the source of truth (it reflects any
+        // drag-to-reorder), so each row's position becomes its sort order.
+        // Rows without a chosen ingredient are dropped.
+        for (position, row) in ingredients.enumerated() where !row.ingredient.name.isEmpty {
+            let item = RecipeIngredient(
+                amount: row.amount ?? 0,
+                unit: row.unit,
+                note: row.note,
+                role: row.role,
+                sortOrder: position,
+                ingredient: row.ingredient.findOrInsert(in: context)
+            )
+            item.cocktail = cocktail
+            context.insert(item)
+        }
+    }
+}

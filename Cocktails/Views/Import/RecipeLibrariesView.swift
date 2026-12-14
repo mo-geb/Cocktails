@@ -1,18 +1,14 @@
 import SwiftUI
 import SwiftData
 
-struct LibraryCounts {
-    var cocktails: Int = 0
-}
-
 struct RecipeLibrariesView: View {
     @Environment(\.modelContext) private var modelContext
 
-    private let sources = RecipeSource.allCases.filter { !$0.filePrefix.isEmpty }
-    @State private var counts: [String: LibraryCounts] = [:]
+    /// Number of cocktails in each library, keyed by source id.
+    @State private var cocktailCounts: [String: Int] = [:]
     @State private var isImportingIngredients = false
     @State private var isReimportingCocktails = false
-    @State private var alert: AlertItem?
+    @State private var alert: ImportAlert?
 
     var body: some View {
         ScrollView {
@@ -23,11 +19,11 @@ struct RecipeLibrariesView: View {
                 }
 
                 AdaptiveGrid(.libraries) {
-                    ForEach(sources) { source in
+                    ForEach(RecipeSource.libraries) { source in
                         NavigationLink {
                             LibraryCocktailsView(source: source)
                         } label: {
-                            LibraryCell(source: source, counts: counts[source.id] ?? LibraryCounts())
+                            LibraryCell(source: source, cocktailCount: cocktailCounts[source.id] ?? 0)
                         }
                         .buttonStyle(.plain)
                     }
@@ -38,112 +34,78 @@ struct RecipeLibrariesView: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Import")
         .task {
-            for source in sources {
-                counts[source.id] = loadCounts(for: source)
+            for source in RecipeSource.libraries {
+                let cocktails = (try? BundledLibrary.cocktails(from: source)) ?? []
+                cocktailCounts[source.id] = cocktails.count
             }
         }
         .alert(alert?.title ?? Text(verbatim: ""), isPresented: .init(presence: $alert), presenting: alert) { _ in
             Button("OK") {}
-        } message: { item in
-            item.message
+        } message: { alert in
+            alert.message
         }
     }
 
     private var importAllIngredientsCard: some View {
-        importActionCard(
-            icon: "leaf.fill", color: .green,
-            title: "Import All Ingredients",
-            subtitle: "Add all available ingredients",
-            isLoading: isImportingIngredients
+        ActionCard(
+            systemImage: "leaf.fill",
+            color: .green,
+            title: Text("Import All Ingredients"),
+            subtitle: Text("Add all available ingredients")
         ) {
             guard !isImportingIngredients else { return }
             isImportingIngredients = true
-            Task { @MainActor in
+            Task {
                 defer { isImportingIngredients = false }
                 await Task.yield()
                 do {
                     let result = try CocktailImporter(context: modelContext).importIngredients()
-                    alert = .ingredientsSuccess(result)
+                    alert = ImportAlert(
+                        title: Text("Ingredients Imported"),
+                        message: Text("\(result.ingredientsInserted) added, \(result.ingredientsSkipped) already present.")
+                    )
                 } catch {
-                    alert = .ingredientsFailure(error.localizedDescription)
+                    alert = ImportAlert(title: Text("Import Failed"), message: Text(error.localizedDescription))
                 }
             }
+        } trailing: {
+            if isImportingIngredients { ProgressView() }
         }
+        .disabled(isImportingIngredients)
     }
 
     private var reimportEverythingCard: some View {
-        importActionCard(
-            icon: "arrow.clockwise", color: .blue,
-            title: "Reimport Everything",
-            subtitle: "Refresh ingredients and replace all library cocktails with the latest versions",
-            isLoading: isReimportingCocktails
+        ActionCard(
+            systemImage: "arrow.clockwise",
+            color: .blue,
+            title: Text("Reimport Everything"),
+            subtitle: Text("Refresh ingredients and replace all library cocktails with the latest versions")
         ) {
             guard !isReimportingCocktails else { return }
             isReimportingCocktails = true
-            Task { @MainActor in
+            Task {
                 defer { isReimportingCocktails = false }
                 await Task.yield()
                 do {
                     let result = try CocktailImporter(context: modelContext).reimportEverything()
-                    alert = .cocktailsSuccess(result)
+                    alert = ImportAlert(
+                        title: Text("Reimport Complete"),
+                        message: Text("\(result.cocktailsInserted) cocktails reimported. Ingredients: \(result.ingredientsInserted) added, \(result.ingredientsUpdated) updated.")
+                    )
                 } catch {
-                    alert = .cocktailsFailure(error.localizedDescription)
+                    alert = ImportAlert(title: Text("Reimport Failed"), message: Text(error.localizedDescription))
                 }
             }
+        } trailing: {
+            if isReimportingCocktails { ProgressView() }
         }
-    }
-
-    private func importActionCard(
-        icon: String,
-        color: Color,
-        title: LocalizedStringKey,
-        subtitle: LocalizedStringKey,
-        isLoading: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        ActionCard(systemImage: icon, color: color, title: Text(title), subtitle: Text(subtitle), action: action) {
-            if isLoading { ProgressView() }
-        }
-        .disabled(isLoading)
-    }
-
-    private func loadCounts(for source: RecipeSource) -> LibraryCounts {
-        var result = LibraryCounts()
-        let prefix = source.filePrefix
-        if let url = Bundle.main.url(forResource: "\(prefix)_cocktails", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
-            result.cocktails = arr.count
-        }
-        return result
+        .disabled(isReimportingCocktails)
     }
 }
 
-private enum AlertItem {
-    case ingredientsSuccess(ImportResult)
-    case ingredientsFailure(String)
-    case cocktailsSuccess(ImportResult)
-    case cocktailsFailure(String)
-
-    var title: Text {
-        switch self {
-        case .ingredientsSuccess: Text("Ingredients Imported")
-        case .ingredientsFailure: Text("Import Failed")
-        case .cocktailsSuccess: Text("Reimport Complete")
-        case .cocktailsFailure: Text("Reimport Failed")
-        }
-    }
-
-    var message: Text {
-        switch self {
-        case .ingredientsSuccess(let r):
-            Text("\(r.ingredientsInserted) added, \(r.ingredientsSkipped) already present.")
-        case .cocktailsSuccess(let r):
-            Text("\(r.cocktailsInserted) cocktails reimported. Ingredients: \(r.ingredientsInserted) added, \(r.ingredientsSkipped) updated.")
-        case .ingredientsFailure(let e), .cocktailsFailure(let e):
-            Text(e)
-        }
-    }
+private struct ImportAlert {
+    let title: Text
+    let message: Text
 }
 
 #Preview {

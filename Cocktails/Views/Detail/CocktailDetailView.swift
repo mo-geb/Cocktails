@@ -66,22 +66,8 @@ struct CocktailDetailView: View {
 
     // MARK: - View Components
 
-    @ViewBuilder
     private var imageSection: some View {
-        if cocktail.displayImage.isCustom {
-            cocktail.displayImage.view(placeholder: cocktail.glass.imageNameFilled)
-                .scaledToFill()
-                .frame(width: 190, height: 190)
-                .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-                .padding(8)
-                .glassEffect(in: RoundedRectangle(cornerRadius: 40, style: .continuous))
-        } else {
-            // Same upward nudge as the cell artwork, which reads low when centered.
-            cocktail.displayImage.view(placeholder: cocktail.glass.imageNameFilled)
-                .scaledToFit()
-                .frame(width: 180, height: 180)
-                .offset(y: -9)
-        }
+        CocktailHeroImage(image: cocktail.displayImage, placeholder: cocktail.glass.imageNameFilled)
     }
 
     @ViewBuilder
@@ -213,8 +199,8 @@ struct CocktailDetailView: View {
 
     private func ingredientRow(for item: RecipeIngredient) -> some View {
         HStack(spacing: 12) {
-            if let ing = item.ingredient {
-                ing.displayImage.view(placeholder: ing.type.imageName)
+            if let ingredient = item.ingredient {
+                ingredient.displayImage.view(placeholder: ingredient.type.imageName)
                     .scaledToFit()
                     .scaledFrame(30)
             }

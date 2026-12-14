@@ -11,7 +11,7 @@ struct PaywallView: View {
                 backgroundGradient
                     .background(Color(.systemGroupedBackground))
                     .ignoresSafeArea()
-                
+
                 ScrollView {
                     VStack(spacing: 24) {
                         heroSection

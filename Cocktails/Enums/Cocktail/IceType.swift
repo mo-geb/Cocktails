@@ -2,7 +2,7 @@ import Foundation
 
 enum IceType: String, Codable, CaseIterable, Identifiable {
     case cubed, crushed, clearBlock, none
-    
+
     var id: String { rawValue }
 
     var localizedName: String {

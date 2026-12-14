@@ -8,7 +8,7 @@ struct MainTabView: View {
 
     var body: some View {
         @Bindable var appState = appState
-        
+
         TabView(selection: $appState.selectedTab) {
             Tab("Cocktails", systemImage: "wineglass", value: ActiveTab.cocktails) {
                 CocktailTab()
@@ -43,7 +43,7 @@ struct MainTabView: View {
             titleVisibility: .visible
         ) {
             Button("Delete", role: .destructive) {
-                if let i = appState.ingredientToDelete { modelContext.delete(i) }
+                if let ingredient = appState.ingredientToDelete { modelContext.delete(ingredient) }
                 appState.ingredientToDelete = nil
                 deleteHapticTrigger.toggle()
             }
@@ -68,8 +68,12 @@ struct MainTabView: View {
             }
         case .receivedRecipes(let url):
             ReceivedRecipesView(url: url, onDismiss: { appState.activeSheet = nil })
-        case .ingredientSheet(let ingredientSheet):
-            NavigationStack { ingredientSheet.contentView }
+        case .addIngredient(let name):
+            NavigationStack { IngredientEditView(suggestedName: name ?? "") }
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        case .editIngredient(let ingredient):
+            NavigationStack { IngredientEditView(ingredient: ingredient) }
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         case .cocktailsWithIngredient(let ingredient):

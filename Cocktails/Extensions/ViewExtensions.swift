@@ -53,14 +53,14 @@ extension View {
         alert("Import Complete", isPresented: .init(presence: result)) {
             Button("OK") { result.wrappedValue = nil }
         } message: {
-            if let r = result.wrappedValue {
-                Text("\(r.cocktailsInserted) cocktails imported.")
+            if let result = result.wrappedValue {
+                Text("\(result.cocktailsInserted) cocktails imported.")
             }
         }
         .alert("Import Failed", isPresented: .init(presence: error)) {
             Button("OK") { error.wrappedValue = nil }
         } message: {
-            if let e = error.wrappedValue { Text(e) }
+            if let message = error.wrappedValue { Text(message) }
         }
     }
 }
@@ -163,7 +163,7 @@ extension View {
         modifier(ScaledFrame(side, relativeTo: style))
     }
 
-    func lineLimit(_ limit: Int, accessibility accessibilityLimit: Int) -> some View {
+    func lineLimit(_ limit: Int, atAccessibilitySizes accessibilityLimit: Int) -> some View {
         modifier(AdaptiveLineLimit(limit: limit, accessibilityLimit: accessibilityLimit))
     }
 }

@@ -7,8 +7,11 @@ struct CocktailArtWell: View {
     let image: DisplayImageSource
     let placeholder: String
     let tint: Color?
-    var artSize: CGFloat = 116
-    var verticalPadding: CGFloat = 11
+
+    static let artSize: CGFloat = 116
+    static let verticalPadding: CGFloat = 11
+    /// The panel's full height, for tiles that need to line up with it.
+    static let height = artSize + verticalPadding * 2
 
     var body: some View {
         ZStack {
@@ -18,12 +21,12 @@ struct CocktailArtWell: View {
             } else {
                 image.view(placeholder: placeholder)
                     .scaledToFit()
-                    .frame(height: artSize)
-                    .offset(y: -artSize * 0.05)
+                    .frame(height: Self.artSize)
+                    .offset(y: -Self.artSize * 0.05)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .frame(height: artSize + verticalPadding * 2)
+        .frame(height: Self.height)
         .background((tint ?? .gray).adaptiveTint(lightOpacity: 0.2, darkOpacity: 0.35))
         .clipShape(ConcentricRectangle(corners: .concentric(minimum: 14), isUniform: true))
     }

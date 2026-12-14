@@ -2,7 +2,7 @@ import SwiftUI
 
 struct LibraryCell: View {
     let source: RecipeSource
-    let counts: LibraryCounts
+    let cocktailCount: Int
 
     @State private var accentColor: Color?
 
@@ -37,10 +37,10 @@ struct LibraryCell: View {
                             .resizable()
                             .scaledToFit()
                             .scaledFrame(12, relativeTo: .caption2)
-                        Text("\(counts.cocktails)")
+                        Text("\(cocktailCount)")
                     }
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text("\(counts.cocktails) cocktails"))
+                    .accessibilityLabel(Text("\(cocktailCount) cocktails"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 10)
@@ -55,10 +55,11 @@ struct LibraryCell: View {
         .frame(maxWidth: .infinity)
         .aspectRatio(0.8, contentMode: .fit)
         .cardBackground(cornerRadius: CornerRadius.card)
-        .onAppear {
-            if let uiImage = UIImage(named: source.imageName) {
-                accentColor = uiImage.dominantColor().map { Color($0) }
-            }
+        .task(id: source.imageName) {
+            let imageName = source.imageName
+            accentColor = await Task.detached(priority: .background) {
+                UIImage(named: imageName)?.dominantColor().map { Color($0) }
+            }.value
         }
     }
 }
@@ -66,8 +67,8 @@ struct LibraryCell: View {
 #Preview {
     ScrollView {
         AdaptiveGrid(.libraries) {
-            LibraryCell(source: .ebsInter2023, counts: LibraryCounts(cocktails: 42))
-            LibraryCell(source: .custom, counts: LibraryCounts(cocktails: 7))
+            LibraryCell(source: .ebsInter2023, cocktailCount: 42)
+            LibraryCell(source: .custom, cocktailCount: 7)
         }
         .padding()
     }

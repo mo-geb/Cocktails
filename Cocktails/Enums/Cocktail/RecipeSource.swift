@@ -1,4 +1,5 @@
 import Foundation
+
 enum RecipeSource: String, Codable, CaseIterable, Identifiable {
     case custom, clutterfree, ebsInter2023, ibaUnforgettables, shared
 
@@ -13,6 +14,9 @@ enum RecipeSource: String, Codable, CaseIterable, Identifiable {
         case .shared:               return String(localized: "Shared", comment: "Recipe source — shared recipe")
         }
     }
+
+    /// The sources bundled with the app as importable libraries.
+    static let libraries = allCases.filter { !$0.filePrefix.isEmpty }
 
     var filePrefix: String {
         switch self {

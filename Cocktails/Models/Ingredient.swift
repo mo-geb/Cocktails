@@ -65,3 +65,20 @@ struct IngredientDraft: Hashable, IngredientNaming {
     }
 }
 
+extension IngredientDraft {
+    /// The stored ingredient with this draft's id, updated to match the draft,
+    /// or a new one inserted from it.
+    func findOrInsert(in context: ModelContext) -> Ingredient {
+        let id = id
+        let request = FetchDescriptor<Ingredient>(predicate: #Predicate { $0.id == id })
+        if let existing = try? context.fetch(request).first {
+            existing.name = name
+            existing.type = type
+            existing.imageName = imageName
+            return existing
+        }
+        let ingredient = Ingredient(id: id, name: name, type: type)
+        context.insert(ingredient)
+        return ingredient
+    }
+}

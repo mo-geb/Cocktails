@@ -41,8 +41,8 @@ final class AppState {
     func addCocktail(_ draft: CocktailDraft = CocktailDraft()) { activeSheet = .newCocktail(draft) }
     func confirmDeleteCocktail(_ cocktail: Cocktail) { cocktailToDelete = cocktail }
 
-    func editIngredient(_ ingredient: Ingredient) { activeSheet = .ingredientSheet(.edit(ingredient)) }
-    func addIngredient(named name: String? = nil) { activeSheet = .ingredientSheet(name.map { .addWithName($0) } ?? .add) }
+    func editIngredient(_ ingredient: Ingredient) { activeSheet = .editIngredient(ingredient) }
+    func addIngredient(named name: String? = nil) { activeSheet = .addIngredient(name: name) }
     func confirmDeleteIngredient(_ ingredient: Ingredient) { ingredientToDelete = ingredient }
     func showCocktails(for ingredient: Ingredient) { activeSheet = .cocktailsWithIngredient(ingredient) }
 

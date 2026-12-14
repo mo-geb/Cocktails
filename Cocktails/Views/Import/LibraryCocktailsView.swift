@@ -56,7 +56,8 @@ struct LibraryCocktailsView: View {
             bottomBar
         }
         .task {
-            loadCocktails()
+            let dtos = (try? BundledLibrary.cocktails(from: source)) ?? []
+            cocktails = dtos.sorted { $0.name < $1.name }
         }
         .sheet(isPresented: $showPaywall) { PaywallView() }
         .importResultAlerts(result: $importResult, error: $importError)
@@ -107,7 +108,7 @@ struct LibraryCocktailsView: View {
             performImport(names: Array(selected))
         } label: {
             Text(selected.isEmpty ? "Import Selected" : "Import Selected (\(selected.count))")
-                .lineLimit(1, accessibility: 2)
+                .lineLimit(1, atAccessibilitySizes: 2)
                 .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity)
         }
@@ -119,15 +120,6 @@ struct LibraryCocktailsView: View {
     }
 
     // MARK: - Logic
-
-    private func loadCocktails() {
-        let fileName = "\(source.filePrefix)_cocktails"
-        guard let url = Bundle.main.url(forResource: fileName, withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let dtos = try? JSONDecoder().decode([CocktailDTO].self, from: data)
-        else { return }
-        cocktails = dtos.sorted { $0.name < $1.name }
-    }
 
     private func performImport(names: [String]) {
         guard !names.isEmpty, !isImporting else { return }

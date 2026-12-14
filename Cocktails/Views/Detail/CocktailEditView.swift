@@ -7,7 +7,9 @@ struct CocktailEditView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var draft: CocktailDraft
-    @State private var backgroundColor: Color?
+    /// The drink colour behind the screen. The presenter draws the gradient,
+    /// so it stays put when the editor swaps back to the detail view.
+    @Binding private var backgroundColor: Color?
     @State private var photoItem: PhotosPickerItem?
     @State private var showPhotoPicker = false
     @State private var ingredientPickerIndex: Int?
@@ -27,33 +29,24 @@ struct CocktailEditView: View {
     private let initialDraft: CocktailDraft
     private let onFinish: (() -> Void)?
     private let onSave: ((Cocktail) -> Void)?
-    /// When embedded in CocktailDetailView, the detail view owns the gradient
-    /// background; colour updates are written there instead of rendering our own.
-    private let externalBackground: Binding<Color?>?
 
-    private var background: Binding<Color?> {
-        externalBackground ?? $backgroundColor
-    }
-
-    init(cocktail: Cocktail, backgroundColor: Binding<Color?>? = nil, onFinish: (() -> Void)? = nil) {
+    init(cocktail: Cocktail, backgroundColor: Binding<Color?>, onFinish: (() -> Void)? = nil) {
         self.originalCocktail = cocktail
         self.onFinish = onFinish
         self.onSave = nil
-        self.externalBackground = backgroundColor
+        self._backgroundColor = backgroundColor
         let draft = CocktailDraft(from: cocktail)
         self.initialDraft = draft
         self._draft = State(initialValue: draft)
-        self._backgroundColor = State(initialValue: draft.artworkTint)
     }
 
-    init(draft: CocktailDraft = CocktailDraft(), onSave: ((Cocktail) -> Void)? = nil) {
+    init(draft: CocktailDraft = CocktailDraft(), backgroundColor: Binding<Color?>, onSave: ((Cocktail) -> Void)? = nil) {
         self.originalCocktail = nil
         self.onFinish = nil
         self.onSave = onSave
-        self.externalBackground = nil
+        self._backgroundColor = backgroundColor
         self.initialDraft = draft
         self._draft = State(initialValue: draft)
-        self._backgroundColor = State(initialValue: draft.artworkTint)
     }
 
     /// Returns to the detail view when editing in place; otherwise dismisses the sheet.
@@ -82,11 +75,6 @@ struct CocktailEditView: View {
         // Enables swipe-to-delete on the ingredient rows inside this scroll view.
         .swipeActionsContainer()
         .scrollDismissesKeyboard(.interactively)
-        .background {
-            if externalBackground == nil {
-                CocktailGradientBackground(backgroundColor: background.wrappedValue)
-            }
-        }
         .toolbar { toolbarContent }
         .sensoryFeedback(.success, trigger: saveHapticTrigger)
         .onChange(of: draft.glass) { updateBackground() }
@@ -132,20 +120,7 @@ struct CocktailEditView: View {
 
     private var imageLabel: some View {
         ZStack(alignment: .bottomTrailing) {
-            if draft.displayImage.isCustom {
-                draft.displayImage.view(placeholder: draft.glass.imageNameFilled)
-                    .scaledToFill()
-                    .frame(width: 190, height: 190)
-                    .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-                    .padding(8)
-                    .glassEffect(in: RoundedRectangle(cornerRadius: 40, style: .continuous))
-            } else {
-                // Matches the detail view so the edit cross-fade doesn't jump.
-                draft.displayImage.view(placeholder: draft.glass.imageNameFilled)
-                    .scaledToFit()
-                    .frame(width: 180, height: 180)
-                    .offset(y: -9)
-            }
+            CocktailHeroImage(image: draft.displayImage, placeholder: draft.glass.imageNameFilled)
 
             Image(systemName: "camera.fill")
                 .font(.caption.weight(.semibold))
@@ -207,6 +182,7 @@ struct CocktailEditView: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
+                .accessibilityAddTraits(.isHeader)
                 .padding(.horizontal, 20)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -423,7 +399,7 @@ struct CocktailEditView: View {
     // MARK: - Actions
 
     private func updateBackground() {
-        background.wrappedValue = draft.artworkTint
+        backgroundColor = draft.artworkTint
     }
 
     private func loadPhoto() async {
@@ -470,88 +446,21 @@ struct CocktailEditView: View {
     private func save() {
         saveHapticTrigger.toggle()
         if let cocktail = originalCocktail {
-            update(cocktail)
+            // An edited imported recipe is no longer the original, so it becomes custom.
+            // This keeps it from being matched (and replaced) by name on re-import.
+            var saved = draft
+            if draft != initialDraft { saved.source = .custom }
+            saved.apply(to: cocktail, in: modelContext)
             finish()
         } else {
-            let cocktail = createNew()
+            let cocktail = draft.insertCocktail(into: modelContext)
             if let onSave { onSave(cocktail) } else { finish() }
         }
-    }
-
-    @discardableResult
-    private func createNew() -> Cocktail {
-        let cocktail = Cocktail(
-            name: draft.name.trimmingCharacters(in: .whitespaces),
-            notes: draft.notes,
-            glass: draft.glass,
-            method: draft.method,
-            ice: draft.ice,
-            source: draft.source,
-            imageData: draft.imageData,
-            imageName: draft.imageName
-        )
-        cocktail.isFavourite = draft.isFavourite
-        modelContext.insert(cocktail)
-        insertIngredients(for: draft.ingredients, into: cocktail)
-        return cocktail
-    }
-
-    private func update(_ cocktail: Cocktail) {
-        cocktail.name = draft.name.trimmingCharacters(in: .whitespaces)
-        cocktail.notes = draft.notes
-        cocktail.glass = draft.glass
-        cocktail.method = draft.method
-        cocktail.ice = draft.ice
-        cocktail.isFavourite = draft.isFavourite
-        // An edited imported recipe is no longer the original, so it becomes custom.
-        // This keeps it from being matched (and replaced) by name on re-import.
-        cocktail.source = draft != initialDraft ? .custom : draft.source
-        cocktail.imageData = draft.imageData
-        cocktail.imageName = draft.imageName
-
-        for existing in cocktail.ingredients ?? [] {
-            modelContext.delete(existing)
-        }
-        cocktail.ingredients = []
-        insertIngredients(for: draft.ingredients, into: cocktail)
-    }
-
-    private func insertIngredients(for drafts: [RecipeIngredientDraft], into cocktail: Cocktail) {
-        // The draft array order is the source of truth (it reflects any
-        // drag-to-reorder), so persist each row's position as its sort order.
-        for (position, d) in drafts.enumerated() {
-            guard !d.ingredient.name.isEmpty else { continue }
-            let ingredient = findOrCreate(d.ingredient)
-            let item = RecipeIngredient(
-                amount: d.amount ?? 0,
-                unit: d.unit,
-                note: d.note,
-                role: d.role,
-                sortOrder: position,
-                ingredient: ingredient
-            )
-            item.cocktail = cocktail
-            modelContext.insert(item)
-        }
-    }
-
-    private func findOrCreate(_ draft: IngredientDraft) -> Ingredient {
-        let id = draft.id
-        let request = FetchDescriptor<Ingredient>(predicate: #Predicate { $0.id == id })
-        if let existing = try? modelContext.fetch(request).first {
-            existing.name = draft.name
-            existing.type = draft.type
-            existing.imageName = draft.imageName
-            return existing
-        }
-        let ingredient = Ingredient(id: draft.id, name: draft.name, type: draft.type)
-        modelContext.insert(ingredient)
-        return ingredient
     }
 }
 
 #Preview(traits: .sampleData) {
     NavigationStack {
-        CocktailEditView()
+        CocktailEditView(backgroundColor: .constant(nil))
     }
 }

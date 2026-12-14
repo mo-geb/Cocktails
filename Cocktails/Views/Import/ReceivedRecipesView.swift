@@ -36,13 +36,15 @@ struct ReceivedRecipesView: View {
                 }
                 if let package, !allImported {
                     ToolbarItem(placement: .primaryAction) {
-                        Button("Import \(importButtonLabel(package))") { performImport(package) }
+                        Button(selected.count == package.cocktails.count ? "Import" : "Import Selected (\(selected.count))") {
+                            performImport(package)
+                        }
                             .disabled(selected.isEmpty)
                     }
                 }
             }
         }
-        .onAppear { loadPackage() }
+        .task { loadPackage() }
         .presentationDetents([.medium, .large])
         .sensoryFeedback(.success, trigger: imported)
         .sheet(isPresented: $showPaywall) { PaywallView() }
@@ -54,15 +56,12 @@ struct ReceivedRecipesView: View {
         return package.cocktails.count == 1 ? Text(package.cocktails[0].name) : Text("Import \(package.cocktails.count) Recipes")
     }
 
-    private func importButtonLabel(_ package: SharedCocktailPackage) -> String {
-        selected.count == package.cocktails.count ? "" : "(\(selected.count))"
-    }
-
     @ViewBuilder
     private func cocktailGrid(_ package: SharedCocktailPackage) -> some View {
         ScrollView {
             AdaptiveGrid(.cocktails) {
-                ForEach(Array(package.cocktails.enumerated()), id: \.offset) { _, cocktail in
+                // Names are unique: loadPackage() drops same-name duplicates.
+                ForEach(package.cocktails, id: \.name) { cocktail in
                     CocktailPreviewCell(
                         dto: cocktail,
                         isSelected: selected.contains(cocktail.name),

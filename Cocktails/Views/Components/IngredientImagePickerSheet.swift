@@ -10,7 +10,7 @@ struct IngredientImagePickerSheet: View {
         NavigationStack {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(CocktailImporter.availableIngredientImageNames, id: \.self) { name in
+                    ForEach(BundledLibrary.ingredientImageNames, id: \.self) { name in
                         imageCell(name: name)
                     }
                 }
@@ -61,8 +61,6 @@ struct IngredientImagePickerSheet: View {
 
     /// The image names are ingredient ids, so use that ingredient's localized name.
     private static func label(for name: String) -> String {
-        let key = "ingredient.\(name)"
-        let localized = String(localized: String.LocalizationValue(key))
-        return localized == key ? name.replacingOccurrences(of: "_", with: " ") : localized
+        IngredientDraft(id: name, name: name.replacingOccurrences(of: "_", with: " ")).localizedName
     }
 }

@@ -12,55 +12,30 @@ struct CocktailGridCell: View {
     var onDelete: (() -> Void)? = nil
     let onTap: () -> Void
 
-    @State private var bgColor: Color? = nil
-
-    private let cornerRadius = CornerRadius.card
-    private let wellArtSize: CGFloat = 116
-    private let wellVerticalPadding: CGFloat = 11
-
     var body: some View {
         Button(action: onTap) {
-            ZStack(alignment: .topTrailing) {
-                VStack(spacing: 3) {
-                    well
-                        .padding(.bottom, 8)
-
-                    Text(cocktail.name)
-                        .font(.headline)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(1, accessibility: 3)
-
-                    Group {
-                        if let footerLabel {
-                            Text(footerLabel)
-                        } else {
-                            CocktailMetaLine(glass: cocktail.glass, ice: cocktail.ice, method: cocktail.method)
-                        }
+            CocktailCard(
+                name: cocktail.name,
+                caption: footerLabel ?? cocktailMetaLine(glass: cocktail.glass, ice: cocktail.ice, method: cocktail.method),
+                image: cocktail.displayImage,
+                placeholder: cocktail.glass.imageNameFilled,
+                isOutlined: isSelecting && isSelected
+            ) {
+                HStack(alignment: .top) {
+                    sourceBadge
+                    Spacer(minLength: 0)
+                    if isSelecting {
+                        SelectionMark(isSelected: isSelected)
+                    } else if cocktail.isFavourite {
+                        Image(systemName: "star.fill")
+                            .font(.subheadline)
+                            .foregroundStyle(.yellow)
+                            .accessibilityLabel(Text("Favourite"))
+                            .transition(.symbolEffect)
+                            .padding(8)
                     }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1, accessibility: 2)
-                }
-                .padding(8)
-                .padding(.bottom, 6)
-            }
-            .frame(maxWidth: .infinity)
-            .cardBackground(cornerRadius: cornerRadius)
-            .task(id: cocktail.id) {
-                let image = cocktail.displayImage
-                let placeholder = cocktail.glass.imageNameFilled
-                bgColor = await Task.detached(priority: .background) {
-                    image.dominantColor(placeholderName: placeholder)
-                }.value
-            }
-            .overlay {
-                if isSelecting && isSelected {
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(Color.accentColor, lineWidth: 2.5)
                 }
             }
-            .contentShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-            .accessibilityElement(children: .combine)
         }
         .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
         .sensoryFeedback(.selection, trigger: isSelected)
@@ -87,65 +62,26 @@ struct CocktailGridCell: View {
         }
     }
 
+    /// Your own recipes need no badge; only library sources are marked.
     @ViewBuilder
-    private var well: some View {
-        CocktailArtWell(
-            image: cocktail.displayImage,
-            placeholder: cocktail.glass.imageNameFilled,
-            tint: bgColor,
-            artSize: wellArtSize,
-            verticalPadding: wellVerticalPadding
-        )
-        .overlay(alignment: .topLeading) {
-            // Your own recipes need no badge; only library sources are marked.
-            if showsSource && cocktail.source != .custom {
-                // Laid out exactly like the favourite star so the two mirror each
-                // other: a hidden star reserves the same box, and the logo is
-                // centred on it. The logos fill only about 70% of their canvas,
-                // so they're scaled up to match the star's visible size.
-                Image(systemName: "star.fill")
-                    .font(.subheadline)
-                    .hidden()
-                    .overlay {
-                        Image(cocktail.source.imageName)
-                            .resizable()
-                            .scaledToFit()
-                            .scaleEffect(1.2)
-                            .accessibilityLabel(Text(cocktail.source.localizedName))
-                    }
-                    .padding(8)
-            }
+    private var sourceBadge: some View {
+        if showsSource && cocktail.source != .custom {
+            // Laid out exactly like the favourite star so the two mirror each
+            // other: a hidden star reserves the same box, and the logo is
+            // centred on it. The logos fill only about 70% of their canvas,
+            // so they're scaled up to match the star's visible size.
+            Image(systemName: "star.fill")
+                .font(.subheadline)
+                .hidden()
+                .overlay {
+                    Image(cocktail.source.imageName)
+                        .resizable()
+                        .scaledToFit()
+                        .scaleEffect(1.2)
+                        .accessibilityLabel(Text(cocktail.source.localizedName))
+                }
+                .padding(8)
         }
-        .overlay(alignment: .topTrailing) {
-            if isSelecting {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(isSelected ? Color.accentColor : Color.primary.opacity(0.3))
-                    .accessibilityHidden(true)
-                    .contentTransition(.symbolEffect(.replace))
-                    .animation(.default, value: isSelected)
-                    .padding(8)
-            } else if cocktail.isFavourite {
-                Image(systemName: "star.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(.yellow)
-                    .accessibilityLabel(Text("Favourite"))
-                    .transition(.symbolEffect)
-                    .padding(8)
-            }
-        }
-    }
-}
-
-/// "Martini · No Ice · Shake": the summary under a cocktail's name in grid cells,
-/// mirroring the glass / ice / method pill on the detail view.
-struct CocktailMetaLine: View {
-    let glass: GlassType
-    let ice: IceType
-    let method: PreparationMethod
-
-    var body: some View {
-        Text(verbatim: [glass.localizedName, ice.localizedName, method.localizedName].joined(separator: " · "))
     }
 }
 
@@ -157,12 +93,12 @@ func addCocktailCell(name: String, action: @escaping () -> Void) -> some View {
                 .imageScale(.large)
                 .foregroundStyle(.tint)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .frame(height: 116 + 11 * 2)
+                .frame(height: CocktailArtWell.height)
                 .padding(.bottom, 8)
             Text(name)
                 .font(.headline)
                 .multilineTextAlignment(.center)
-                .lineLimit(1, accessibility: 3)
+                .lineLimit(1, atAccessibilitySizes: 3)
             Text("Add Cocktail")
                 .font(.caption)
                 .foregroundStyle(.tint)

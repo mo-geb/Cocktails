@@ -98,7 +98,7 @@ struct CocktailTab: View {
             .background(Color(.systemGroupedBackground))
         }
     }
-    
+
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         @Bindable var appState = appState
@@ -107,7 +107,7 @@ struct CocktailTab: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button(role: .cancel) { stopSelecting() }
             }
-            
+
             ToolbarItem(placement: .bottomBar) {
                 if let shareItem = CocktailTransferable(cocktails: selectedCocktails) {
                     ShareLink(item: shareItem, preview: SharePreview(shareItem.fileName))
@@ -180,7 +180,7 @@ struct CocktailTab: View {
         }
         appState.addCocktail()
     }
-    
+
     private struct CocktailGroup: Identifiable {
         let name: String
         let imageName: String?

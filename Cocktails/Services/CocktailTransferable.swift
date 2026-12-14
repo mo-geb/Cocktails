@@ -14,7 +14,9 @@ struct CocktailTransferable: Transferable {
     init?(cocktails: [Cocktail]) {
         guard !cocktails.isEmpty,
               let data = try? JSONEncoder().encode(SharedCocktailPackage(from: cocktails)) else { return nil }
-        self.fileName = cocktails.count == 1 ? cocktails[0].name : "\(cocktails.count) Cocktails"
+        let name = cocktails.count == 1 ? cocktails[0].name : String(localized: "\(cocktails.count) cocktails")
+        // "/" and ":" would be read as path separators when the file is written.
+        self.fileName = name.replacing(/[\/:]/, with: "-")
         self.data = data
     }
 
@@ -66,12 +68,12 @@ extension CocktailDTO {
 }
 
 extension RecipeIngredientDTO {
-    init(from ri: RecipeIngredient) {
+    init(from recipeIngredient: RecipeIngredient) {
         self.init(
-            ingredientId: ri.ingredient?.id ?? "",
-            amount: ri.amount,
-            unit: ri.unit == .none ? nil : ri.unit,
-            note: ri.note.isEmpty ? nil : ri.note
+            ingredientId: recipeIngredient.ingredient?.id ?? "",
+            amount: recipeIngredient.amount,
+            unit: recipeIngredient.unit == .none ? nil : recipeIngredient.unit,
+            note: recipeIngredient.note.isEmpty ? nil : recipeIngredient.note
         )
     }
 }

@@ -8,21 +8,21 @@ struct IngredientTab: View {
     @Query private var cocktails: [Cocktail]
     @State private var showMakeableCocktails = false
     @State private var selectAllHapticTrigger = false
-    
+
     private var groupedIngredients: [(IngredientType, [Ingredient])] {
         ingredients
             .sorted { $0.isStocked && !$1.isStocked }
             .groupedByType()
     }
-    
+
     private var allStocked: Bool {
         ingredients.allSatisfy { $0.isStocked }
     }
-    
+
     private var makeableCount: Int {
         cocktails.count(where: \.isMakeable)
     }
-    
+
     var body: some View {
         NavigationStack {
             mainContent
@@ -32,7 +32,7 @@ struct IngredientTab: View {
                 .sensoryFeedback(.impact(weight: .medium), trigger: selectAllHapticTrigger)
         }
     }
-    
+
     @ViewBuilder
     private var mainContent: some View {
         if ingredients.isEmpty {
@@ -75,7 +75,7 @@ struct IngredientTab: View {
             .background(Color(.systemGroupedBackground))
         }
     }
-    
+
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
@@ -83,7 +83,7 @@ struct IngredientTab: View {
                 Label("Settings", systemImage: "gearshape")
             }
         }
-        
+
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
                 Button {
@@ -98,7 +98,7 @@ struct IngredientTab: View {
                 Label("More", systemImage: "ellipsis")
             }
         }
-        
+
         ToolbarItem(placement: .primaryAction) {
             Button { appState.addIngredient() } label: {
                 Label("Add Ingredient", systemImage: "plus")

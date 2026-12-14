@@ -35,9 +35,7 @@ struct IngredientEditView: View {
     private var isNew: Bool { originalIngredient == nil }
 
     private var previewImage: DisplayImageSource {
-        let assetName = "Ingredient/" + (imageName ?? (originalIngredient?.id ?? ""))
-        if UIImage(named: assetName) != nil { return .system(assetName) }
-        return .placeholder
+        IngredientDraft(id: originalIngredient?.id ?? "", imageName: imageName).displayImage
     }
 
     var body: some View {
@@ -62,6 +60,7 @@ struct IngredientEditView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Choose Image"))
                     Spacer()
                 }
                 .listRowBackground(Color.clear)
@@ -73,8 +72,8 @@ struct IngredientEditView: View {
                     .autocorrectionDisabled()
 
                 Picker("Type", selection: $type) {
-                    ForEach(IngredientType.allCases) { t in
-                        Text(t.localizedName).tag(t)
+                    ForEach(IngredientType.allCases) { type in
+                        Text(type.localizedName).tag(type)
                     }
                 }
             }
@@ -133,10 +132,8 @@ struct IngredientEditView: View {
     }
 
     private func delete() {
+        // Its recipe rows go with it: the relationship cascades.
         if let ingredient = originalIngredient {
-            for usage in ingredient.usages ?? [] {
-                modelContext.delete(usage)
-            }
             modelContext.delete(ingredient)
         }
         dismiss()

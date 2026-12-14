@@ -14,7 +14,6 @@ struct SearchView: View {
     @State private var viewedCocktail: Cocktail?
     @Namespace private var zoomNamespace
 
-
     private var filteredCocktails: [Cocktail] {
         guard !query.isEmpty else { return cocktails }
         return cocktails.filter { $0.name.localizedStandardContains(query) }
