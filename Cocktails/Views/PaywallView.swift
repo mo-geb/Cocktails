@@ -20,8 +20,10 @@ struct PaywallView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.vertical, 32)
-                    .containerRelativeFrame(.vertical, alignment: .center)
                 }
+                // Centres the content when it fits and scrolls it when it doesn't,
+                // such as at accessibility text sizes.
+                .defaultScrollAnchor(.center, for: .alignment)
             }
             .onChange(of: store.isUnlimited) { _, unlimited in
                 guard unlimited else { return }
@@ -54,7 +56,7 @@ struct PaywallView: View {
 
     private var heroSection: some View {
         VStack(spacing: 20) {
-            Image("Glass/Filled/martini")
+            Image(decorative: "Glass/Filled/martini")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 108, height: 108)

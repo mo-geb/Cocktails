@@ -95,10 +95,10 @@ struct IngredientRowEditSheet: View {
             Text("Amount")
             Spacer()
             if draft.unit.takesAmount {
-                TextField("0", value: Binding(
+                TextField("Amount", value: Binding(
                     get: { draft.amount ?? 0.0 },
                     set: { draft.amount = $0 == 0 ? nil : $0 }
-                ), format: .number)
+                ), format: .number, prompt: Text(verbatim: "0"))
                 .keyboardType(.decimalPad)
                 .focused($focusedField, equals: .amount)
                 .multilineTextAlignment(.trailing)
@@ -108,7 +108,7 @@ struct IngredientRowEditSheet: View {
                 .background(Color(.tertiarySystemFill), in: Capsule())
             }
 
-            Picker("", selection: $draft.unit) {
+            Picker("Unit", selection: $draft.unit) {
                 ForEach(MeasurementUnit.allCases) { unit in
                     Text(unit.localizedName).tag(unit)
                 }

@@ -24,9 +24,10 @@ struct IngredientGridCell: View {
             // makes scrolling stutter.
             .geometryGroup()
             .accessibilityElement(children: .combine)
-            .accessibilityValue(ingredient.isStocked ? Text("Stocked") : Text("Not stocked"))
-            .accessibilityHint(Text("Toggles whether you have this ingredient."))
         }
+        // A button that flips stock, so VoiceOver announces it as a toggle.
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityValue(ingredient.isStocked ? Text("Stocked") : Text("Not stocked"))
         .sensoryFeedback(.impact(weight: .medium), trigger: ingredient.isStocked)
         .buttonStyle(.plain)
         .contextMenu {

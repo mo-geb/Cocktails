@@ -62,6 +62,7 @@ struct CocktailGridCell: View {
             .contentShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .accessibilityElement(children: .combine)
         }
+        .accessibilityAddTraits(isSelecting && isSelected ? .isSelected : [])
         .sensoryFeedback(.selection, trigger: isSelected)
         .sensoryFeedback(.impact(weight: .light), trigger: cocktail.isFavourite)
         .buttonStyle(.plain)
@@ -120,7 +121,7 @@ struct CocktailGridCell: View {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
                     .foregroundStyle(isSelected ? Color.accentColor : Color.primary.opacity(0.3))
-                    .accessibilityLabel(isSelected ? Text("Selected") : Text("Not selected"))
+                    .accessibilityHidden(true)
                     .contentTransition(.symbolEffect(.replace))
                     .animation(.default, value: isSelected)
                     .padding(8)

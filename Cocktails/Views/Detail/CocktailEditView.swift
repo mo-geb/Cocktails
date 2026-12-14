@@ -91,7 +91,8 @@ struct CocktailEditView: View {
         .sensoryFeedback(.success, trigger: saveHapticTrigger)
         .onChange(of: draft.glass) { updateBackground() }
         .onChange(of: draft.imageData) { updateBackground() }
-        .onChange(of: photoItem) { loadPhoto() }
+        // Restarts (cancelling the previous load) whenever another photo is picked.
+        .task(id: photoItem) { await loadPhoto() }
         .onAppear { updateBackground() }
         .sheet(isPresented: .init(presence: $ingredientPickerIndex), onDismiss: removePendingIngredient) {
             if let index = ingredientPickerIndex, index < draft.ingredients.count {
@@ -243,6 +244,7 @@ struct CocktailEditView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     @ViewBuilder
@@ -254,10 +256,11 @@ struct CocktailEditView: View {
                 Text(title)
                     .sectionTitleStyle()
                 Spacer()
-                Button { addIngredient(role: role) } label: {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.title3)
+                Button(role == .garnish ? "Add Garnish" : "Add Ingredient", systemImage: "plus.circle.fill") {
+                    addIngredient(role: role)
                 }
+                .labelStyle(.iconOnly)
+                .font(.title3)
             }
         } content: {
             if roleIngredients.isEmpty {
@@ -423,12 +426,11 @@ struct CocktailEditView: View {
         background.wrappedValue = draft.artworkTint
     }
 
-    private func loadPhoto() {
-        Task {
-            if let data = try? await photoItem?.loadTransferable(type: Data.self) {
-                draft.imageData = data
-            }
-        }
+    private func loadPhoto() async {
+        guard let photoItem,
+              let data = try? await photoItem.loadTransferable(type: Data.self),
+              !Task.isCancelled else { return }
+        draft.imageData = data
     }
 
     private func removePendingIngredient() {

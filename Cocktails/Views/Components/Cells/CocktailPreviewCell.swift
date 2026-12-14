@@ -53,6 +53,8 @@ struct CocktailPreviewCell: View {
         }
         .buttonStyle(.plain)
         .disabled(isImported)
+        .accessibilityAddTraits(isSelected && !isImported ? .isSelected : [])
+        .accessibilityValue(isImported ? Text("Imported") : Text(verbatim: ""))
     }
 
     @ViewBuilder
@@ -68,17 +70,11 @@ struct CocktailPreviewCell: View {
             Image(systemName: isImported || isSelected ? "checkmark.circle.fill" : "circle")
                 .font(.title2)
                 .foregroundStyle(isImported ? .secondary : (isSelected ? Color.accentColor : Color.primary.opacity(0.3)))
-                .accessibilityLabel(accessibilityStateLabel)
+                .accessibilityHidden(true)
                 .contentTransition(.symbolEffect(.replace))
                 .animation(.default, value: isImported || isSelected)
                 .padding(8)
         }
-    }
-
-    private var accessibilityStateLabel: Text {
-        if isImported { Text("Imported") }
-        else if isSelected { Text("Selected") }
-        else { Text("Not selected") }
     }
 }
 

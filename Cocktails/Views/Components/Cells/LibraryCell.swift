@@ -21,7 +21,7 @@ struct LibraryCell: View {
             }
 
             VStack(spacing: 0) {
-                Image(source.imageName)
+                Image(decorative: source.imageName)
                     .resizable()
                     .scaledToFit()
                     .padding(.horizontal, 12)
@@ -33,12 +33,14 @@ struct LibraryCell: View {
                         .padding(.bottom, 8)
 
                     HStack(spacing: 5) {
-                        Image("Glass/Filled/martini")
+                        Image(decorative: "Glass/Filled/martini")
                             .resizable()
                             .scaledToFit()
                             .scaledFrame(12, relativeTo: .caption2)
                         Text("\(counts.cocktails)")
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text("\(counts.cocktails) cocktails"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 10)

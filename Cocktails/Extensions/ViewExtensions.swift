@@ -19,8 +19,11 @@ extension View {
         background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
     }
 
+    /// A section title in a scroll view. Marked as a heading, as List and Form
+    /// section headers are, so VoiceOver's headings rotor can jump between them.
     func sectionTitleStyle() -> some View {
         font(.title3.bold())
+            .accessibilityAddTraits(.isHeader)
     }
 
     /// Pushes the cocktail detail screen with the shared zoom transition.

@@ -110,6 +110,7 @@ struct IngredientPickerView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     // MARK: - PendingIngredient

@@ -17,9 +17,17 @@ struct CocktailSectionCard<Header: View, Content: View>: View {
     }
 }
 
-extension CocktailSectionCard where Header == Text {
+extension CocktailSectionCard where Header == CocktailSectionTitle {
     init(title: LocalizedStringKey, @ViewBuilder content: @escaping () -> Content) {
-        self.header = { Text(title).font(.title3.bold()) }
+        self.header = { CocktailSectionTitle(title: title) }
         self.content = content
+    }
+}
+
+struct CocktailSectionTitle: View {
+    let title: LocalizedStringKey
+
+    var body: some View {
+        Text(title).sectionTitleStyle()
     }
 }

@@ -32,7 +32,7 @@ struct SettingsView: View {
                 aboutSection
             }
             .listStyle(.insetGrouped)
-            .fullScreenCover(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
             .restoreOutcomeAlert(store)
             .navigationTitle("Settings")
             .toolbar {

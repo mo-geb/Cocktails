@@ -61,7 +61,7 @@ struct CocktailTab: View {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(alignment: .center, spacing: 4) {
                                 if let imageName = group.imageName {
-                                    Image(imageName)
+                                    Image(decorative: imageName)
                                         .resizable()
                                         .scaledToFit()
                                         .scaledFrame(28, relativeTo: .title3)

@@ -42,7 +42,7 @@ struct IngredientImagePickerSheet: View {
             selectedImageName = name
             dismiss()
         } label: {
-            Image("Ingredient/" + name)
+            Image("Ingredient/" + name, label: Text(Self.label(for: name)))
                 .resizable()
                 .scaledToFit()
                 .padding(8)
@@ -56,5 +56,13 @@ struct IngredientImagePickerSheet: View {
                 )
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    /// The image names are ingredient ids, so use that ingredient's localized name.
+    private static func label(for name: String) -> String {
+        let key = "ingredient.\(name)"
+        let localized = String(localized: String.LocalizationValue(key))
+        return localized == key ? name.replacingOccurrences(of: "_", with: " ") : localized
     }
 }

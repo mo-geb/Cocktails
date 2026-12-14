@@ -27,7 +27,7 @@ struct MainTabView: View {
         .fullScreenCover(isPresented: $appState.showOnboarding) {
             OnboardingView()
         }
-        .fullScreenCover(isPresented: $appState.showPaywall) {
+        .sheet(isPresented: $appState.showPaywall) {
             PaywallView()
         }
         .sheet(item: $appState.activeSheet) { sheet in

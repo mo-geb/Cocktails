@@ -40,7 +40,7 @@ struct SearchView: View {
             // A hand-placed picker rather than `.searchScopes`: on iOS 27 the system
             // scope bar disappears when search is re-entered from the search tab.
             VStack(spacing: 0) {
-                Picker("", selection: $selectedTab) {
+                Picker("Search", selection: $selectedTab) {
                     ForEach(SearchTab.allCases, id: \.self) { tab in
                         Text(tab.localizedName).tag(tab)
                     }

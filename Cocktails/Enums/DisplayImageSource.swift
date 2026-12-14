@@ -26,8 +26,8 @@ extension DisplayImageSource {
     func view(placeholder: String) -> some View {
         switch self {
         case .custom(let uiImage): Image(uiImage: uiImage).resizable()
-        case .system(let name):    Image(name).resizable()
-        case .placeholder:         Image(placeholder).resizable()
+        case .system(let name):    Image(decorative: name).resizable()
+        case .placeholder:         Image(decorative: placeholder).resizable()
         }
     }
 }

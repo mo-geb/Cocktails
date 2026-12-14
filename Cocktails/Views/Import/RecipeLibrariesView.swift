@@ -42,21 +42,10 @@ struct RecipeLibrariesView: View {
                 counts[source.id] = loadCounts(for: source)
             }
         }
-        .alert(item: $alert) { item in
-            switch item {
-            case .ingredientsSuccess(let r):
-                Alert(title: Text("Ingredients Imported"),
-                      message: Text("\(r.ingredientsInserted) added, \(r.ingredientsSkipped) already present."),
-                      dismissButton: .default(Text("OK")))
-            case .ingredientsFailure(let e):
-                Alert(title: Text("Import Failed"), message: Text(e), dismissButton: .default(Text("OK")))
-            case .cocktailsSuccess(let r):
-                Alert(title: Text("Reimport Complete"),
-                      message: Text("\(r.cocktailsInserted) cocktails reimported. Ingredients: \(r.ingredientsInserted) added, \(r.ingredientsSkipped) updated."),
-                      dismissButton: .default(Text("OK")))
-            case .cocktailsFailure(let e):
-                Alert(title: Text("Reimport Failed"), message: Text(e), dismissButton: .default(Text("OK")))
-            }
+        .alert(alert?.title ?? Text(verbatim: ""), isPresented: .init(presence: $alert), presenting: alert) { _ in
+            Button("OK") {}
+        } message: { item in
+            item.message
         }
     }
 
@@ -130,18 +119,29 @@ struct RecipeLibrariesView: View {
     }
 }
 
-private enum AlertItem: Identifiable {
+private enum AlertItem {
     case ingredientsSuccess(ImportResult)
     case ingredientsFailure(String)
     case cocktailsSuccess(ImportResult)
     case cocktailsFailure(String)
 
-    var id: String {
+    var title: Text {
         switch self {
-        case .ingredientsSuccess: "ingredientsSuccess"
-        case .ingredientsFailure: "ingredientsFailure"
-        case .cocktailsSuccess: "cocktailsSuccess"
-        case .cocktailsFailure: "cocktailsFailure"
+        case .ingredientsSuccess: Text("Ingredients Imported")
+        case .ingredientsFailure: Text("Import Failed")
+        case .cocktailsSuccess: Text("Reimport Complete")
+        case .cocktailsFailure: Text("Reimport Failed")
+        }
+    }
+
+    var message: Text {
+        switch self {
+        case .ingredientsSuccess(let r):
+            Text("\(r.ingredientsInserted) added, \(r.ingredientsSkipped) already present.")
+        case .cocktailsSuccess(let r):
+            Text("\(r.cocktailsInserted) cocktails reimported. Ingredients: \(r.ingredientsInserted) added, \(r.ingredientsSkipped) updated.")
+        case .ingredientsFailure(let e), .cocktailsFailure(let e):
+            Text(e)
         }
     }
 }

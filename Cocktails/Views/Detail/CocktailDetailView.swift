@@ -235,6 +235,7 @@ struct CocktailDetailView: View {
                 Spacer()
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
