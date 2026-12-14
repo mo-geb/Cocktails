@@ -40,7 +40,7 @@ extension Ingredient {
         return (usages ?? [])
             .compactMap(\.cocktail)
             .filter { seen.insert($0.id).inserted }
-            .sorted { $0.name < $1.name }
+            .sorted(using: KeyPathComparator(\.name, comparator: .localizedStandard))
     }
 }
 

@@ -57,7 +57,7 @@ struct LibraryCocktailsView: View {
         }
         .task {
             let dtos = (try? BundledLibrary.cocktails(from: source)) ?? []
-            cocktails = dtos.sorted { $0.name < $1.name }
+            cocktails = dtos.sorted(using: KeyPathComparator(\.name, comparator: .localizedStandard))
         }
         .sheet(isPresented: $showPaywall) { PaywallView() }
         .importResultAlerts(result: $importResult, error: $importError)

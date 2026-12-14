@@ -5,8 +5,8 @@ struct SearchView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppState.self) private var appState
     @Environment(StoreManager.self) private var store
-    @Query(sort: \Cocktail.name) private var cocktails: [Cocktail]
-    @Query(sort: \Ingredient.name) private var ingredients: [Ingredient]
+    @Query(sort: [SortDescriptor(\Cocktail.name, comparator: .localizedStandard)]) private var cocktails: [Cocktail]
+    @Query(sort: [SortDescriptor(\Ingredient.name, comparator: .localizedStandard)]) private var ingredients: [Ingredient]
 
     @State private var query = ""
 

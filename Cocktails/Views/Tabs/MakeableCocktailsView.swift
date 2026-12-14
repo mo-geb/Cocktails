@@ -10,7 +10,7 @@ struct MakeableCocktailsView: View {
     private var makeableCocktails: [Cocktail] {
         cocktails
             .filter(\.isMakeable)
-            .sorted { $0.name < $1.name }
+            .sorted(using: KeyPathComparator(\.name, comparator: .localizedStandard))
     }
 
     private var almostMakeableCocktails: [(cocktail: Cocktail, missing: String)] {
@@ -20,7 +20,7 @@ struct MakeableCocktailsView: View {
                 guard missing.count == 1, let missingName = missing.first?.ingredient?.localizedName else { return nil }
                 return (cocktail: cocktail, missing: missingName)
             }
-            .sorted { $0.cocktail.name < $1.cocktail.name }
+            .sorted(using: KeyPathComparator(\.cocktail.name, comparator: .localizedStandard))
     }
 
     var body: some View {

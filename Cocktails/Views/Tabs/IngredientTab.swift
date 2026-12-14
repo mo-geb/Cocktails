@@ -4,7 +4,7 @@ import SwiftData
 struct IngredientTab: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppState.self) private var appState
-    @Query(sort: \Ingredient.name) private var ingredients: [Ingredient]
+    @Query(sort: [SortDescriptor(\Ingredient.name, comparator: .localizedStandard)]) private var ingredients: [Ingredient]
     @Query private var cocktails: [Cocktail]
     @State private var showMakeableCocktails = false
     @State private var selectAllHapticTrigger = false

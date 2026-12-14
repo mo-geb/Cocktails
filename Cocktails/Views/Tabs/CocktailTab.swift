@@ -5,7 +5,7 @@ struct CocktailTab: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppState.self) private var appState
     @Environment(StoreManager.self) private var store
-    @Query(sort: \Cocktail.name) private var cocktails: [Cocktail]
+    @Query(sort: [SortDescriptor(\Cocktail.name, comparator: .localizedStandard)]) private var cocktails: [Cocktail]
 
     @State private var isSelecting = false
     @State private var selection = Set<UUID>()

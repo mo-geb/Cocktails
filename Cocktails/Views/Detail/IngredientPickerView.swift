@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct IngredientPickerView: View {
-    @Query(sort: \Ingredient.name) private var allIngredients: [Ingredient]
+    @Query(sort: [SortDescriptor(\Ingredient.name, comparator: .localizedStandard)]) private var allIngredients: [Ingredient]
     @Binding var selection: IngredientDraft
 
     var onPicked: () -> Void = {}

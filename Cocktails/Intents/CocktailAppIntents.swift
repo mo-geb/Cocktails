@@ -13,7 +13,7 @@ struct MakeableCocktailsIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<[String]> {
-        let descriptor = FetchDescriptor<Cocktail>(sortBy: [SortDescriptor(\.name)])
+        let descriptor = FetchDescriptor<Cocktail>(sortBy: [SortDescriptor(\.name, comparator: .localizedStandard)])
         let cocktails = (try? modelContainer.mainContext.fetch(descriptor)) ?? []
         let names = cocktails.filter(\.isMakeable).map(\.name)
 
